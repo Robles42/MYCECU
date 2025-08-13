@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package Vista;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -27,50 +28,58 @@ public class JDlgMenu extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        pantalla = new javax.swing.JDesktopPane();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
-        JimRegistroPaciente = new javax.swing.JMenuItem();
-        JimRegistroDoctor = new javax.swing.JMenuItem();
-        jMenu2 = new javax.swing.JMenu();
-        JimBuscadorPaciente = new javax.swing.JMenuItem();
-        jMenu3 = new javax.swing.JMenu();
-        jMenuItem4 = new javax.swing.JMenuItem();
+        JimPaciente = new javax.swing.JMenuItem();
+        JimConsultaClinica = new javax.swing.JMenuItem();
+        JimSalir = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setResizable(false);
 
-        jMenu1.setText("Registrar");
+        javax.swing.GroupLayout pantallaLayout = new javax.swing.GroupLayout(pantalla);
+        pantalla.setLayout(pantallaLayout);
+        pantallaLayout.setHorizontalGroup(
+            pantallaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 1000, Short.MAX_VALUE)
+        );
+        pantallaLayout.setVerticalGroup(
+            pantallaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 477, Short.MAX_VALUE)
+        );
 
-        JimRegistroPaciente.setText("Paciente");
-        JimRegistroPaciente.addActionListener(new java.awt.event.ActionListener() {
+        jMenuBar1.setBackground(new java.awt.Color(255, 255, 255));
+        jMenuBar1.setForeground(new java.awt.Color(0, 0, 0));
+
+        jMenu1.setText("Opciones");
+
+        JimPaciente.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_P, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        JimPaciente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-paciente.png"))); // NOI18N
+        JimPaciente.setText("Registro y busqueda de paciente");
+        JimPaciente.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                JimRegistroPacienteActionPerformed(evt);
+                JimPacienteActionPerformed(evt);
             }
         });
-        jMenu1.add(JimRegistroPaciente);
+        jMenu1.add(JimPaciente);
 
-        JimRegistroDoctor.setText("Doctor");
-        JimRegistroDoctor.addActionListener(new java.awt.event.ActionListener() {
+        JimConsultaClinica.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_C, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        JimConsultaClinica.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-consulta-clinica.png"))); // NOI18N
+        JimConsultaClinica.setText("Emisión de consultas clínicas");
+        jMenu1.add(JimConsultaClinica);
+
+        JimSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_S, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        JimSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-salir.png"))); // NOI18N
+        JimSalir.setText("Salir");
+        JimSalir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                JimRegistroDoctorActionPerformed(evt);
+                JimSalirActionPerformed(evt);
             }
         });
-        jMenu1.add(JimRegistroDoctor);
+        jMenu1.add(JimSalir);
 
         jMenuBar1.add(jMenu1);
-
-        jMenu2.setText("Buscar");
-
-        JimBuscadorPaciente.setText("Paciente");
-        jMenu2.add(JimBuscadorPaciente);
-
-        jMenuBar1.add(jMenu2);
-
-        jMenu3.setText("Ayuda");
-
-        jMenuItem4.setText("Manual de uso");
-        jMenu3.add(jMenuItem4);
-
-        jMenuBar1.add(jMenu3);
 
         setJMenuBar(jMenuBar1);
 
@@ -78,23 +87,42 @@ public class JDlgMenu extends javax.swing.JDialog {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 650, Short.MAX_VALUE)
+            .addComponent(pantalla, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 277, Short.MAX_VALUE)
+            .addComponent(pantalla, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void JimRegistroPacienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JimRegistroPacienteActionPerformed
+    private void JimPacienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JimPacienteActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_JimRegistroPacienteActionPerformed
+        JifPaciente jifPac = new JifPaciente();
+        
+        // Redimensionar el JInternalFrame
+        jifPac.resize(1008, 485);
+        
+        // Centrar contenedor
+        java.awt.Dimension pantallaSize = this.pantalla.getSize();
+        java.awt.Dimension FrameSize = jifPac.getSize();
+        jifPac.setLocation((pantallaSize.width - FrameSize.width)/2, 
+                (pantallaSize.height - FrameSize.height)/2);
+        
+        // Mostrar
+        this.pantalla.add(jifPac);
+        jifPac.show();
+    }//GEN-LAST:event_JimPacienteActionPerformed
 
-    private void JimRegistroDoctorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JimRegistroDoctorActionPerformed
+    private void JimSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JimSalirActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_JimRegistroDoctorActionPerformed
+        if(JOptionPane.YES_OPTION ==
+                JOptionPane.showConfirmDialog(this, "¿Deseas salir del sistema?", "MyCECU", 
+                        JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE)){
+            System.exit(0);
+        }
+    }//GEN-LAST:event_JimSalirActionPerformed
 
     /**
      * @param args the command line arguments
@@ -139,13 +167,11 @@ public class JDlgMenu extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JMenuItem JimBuscadorPaciente;
-    private javax.swing.JMenuItem JimRegistroDoctor;
-    private javax.swing.JMenuItem JimRegistroPaciente;
+    private javax.swing.JMenuItem JimConsultaClinica;
+    private javax.swing.JMenuItem JimPaciente;
+    private javax.swing.JMenuItem JimSalir;
     private javax.swing.JMenu jMenu1;
-    private javax.swing.JMenu jMenu2;
-    private javax.swing.JMenu jMenu3;
     private javax.swing.JMenuBar jMenuBar1;
-    private javax.swing.JMenuItem jMenuItem4;
+    private javax.swing.JDesktopPane pantalla;
     // End of variables declaration//GEN-END:variables
 }
