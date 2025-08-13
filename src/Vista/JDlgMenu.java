@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package Vista;
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 /**
@@ -17,6 +18,9 @@ public class JDlgMenu extends javax.swing.JDialog {
     public JDlgMenu(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        
+        ImageIcon img = new ImageIcon(getClass().getResource("/Assets/logo-mycecu.png"));
+        setIconImage(img.getImage());
     }
 
     /**
@@ -38,6 +42,8 @@ public class JDlgMenu extends javax.swing.JDialog {
         JimSalir = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("MyCECU");
+        setIconImage(null);
         setResizable(false);
 
         javax.swing.GroupLayout pantallaLayout = new javax.swing.GroupLayout(pantalla);
@@ -56,7 +62,7 @@ public class JDlgMenu extends javax.swing.JDialog {
 
         jMenu1.setText("Opciones");
 
-        JimPaciente.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_P, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        JimPaciente.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         JimPaciente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-paciente.png"))); // NOI18N
         JimPaciente.setText("Registro y busqueda de paciente");
         JimPaciente.addActionListener(new java.awt.event.ActionListener() {
@@ -67,7 +73,7 @@ public class JDlgMenu extends javax.swing.JDialog {
         jMenu1.add(JimPaciente);
         jMenu1.add(jSeparator1);
 
-        JimConsultaClinica.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_C, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        JimConsultaClinica.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_R, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         JimConsultaClinica.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-consulta-clinica.png"))); // NOI18N
         JimConsultaClinica.setText("Emisión de consultas clínicas");
         JimConsultaClinica.addActionListener(new java.awt.event.ActionListener() {

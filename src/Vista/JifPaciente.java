@@ -59,6 +59,8 @@ public class JifPaciente extends javax.swing.JInternalFrame {
         jLabel19 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         txtNombre = new javax.swing.JTextField();
+        jLabel22 = new javax.swing.JLabel();
+        jdcFechaRegistro = new com.toedter.calendar.JDateChooser();
         pnlInformacionMedica = new javax.swing.JPanel();
         jLabel11 = new javax.swing.JLabel();
         rdbSiEnfermedad = new javax.swing.JRadioButton();
@@ -245,9 +247,9 @@ public class JifPaciente extends javax.swing.JInternalFrame {
         txtCURP.setBounds(470, 60, 440, 22);
 
         jdcFechaNacimiento.setBackground(new java.awt.Color(255, 255, 255));
-        jdcFechaNacimiento.setEnabled(false);
+        jdcFechaNacimiento.setForeground(new java.awt.Color(0, 0, 0));
         pnlInformacionPersonal.add(jdcFechaNacimiento);
-        jdcFechaNacimiento.setBounds(690, 120, 220, 22);
+        jdcFechaNacimiento.setBounds(700, 120, 210, 22);
 
         txtApellidoPaterno.setBackground(new java.awt.Color(255, 255, 255));
         txtApellidoPaterno.setForeground(new java.awt.Color(0, 0, 0));
@@ -290,7 +292,7 @@ public class JifPaciente extends javax.swing.JInternalFrame {
         jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("Fecha de nacimiento:");
         pnlInformacionPersonal.add(jLabel1);
-        jLabel1.setBounds(690, 100, 140, 17);
+        jLabel1.setBounds(700, 100, 140, 17);
 
         jLabel19.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         jLabel19.setForeground(new java.awt.Color(0, 0, 0));
@@ -310,6 +312,17 @@ public class JifPaciente extends javax.swing.JInternalFrame {
         txtNombre.setSelectionColor(new java.awt.Color(55, 150, 115));
         pnlInformacionPersonal.add(txtNombre);
         txtNombre.setBounds(10, 60, 440, 22);
+
+        jLabel22.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel22.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel22.setText("Fecha de registro:");
+        pnlInformacionPersonal.add(jLabel22);
+        jLabel22.setBounds(700, 210, 130, 17);
+
+        jdcFechaRegistro.setBackground(new java.awt.Color(255, 255, 255));
+        jdcFechaRegistro.setForeground(new java.awt.Color(0, 0, 0));
+        pnlInformacionPersonal.add(jdcFechaRegistro);
+        jdcFechaRegistro.setBounds(700, 230, 210, 22);
 
         jPanel1.add(pnlInformacionPersonal);
         pnlInformacionPersonal.setBounds(30, 140, 920, 270);
@@ -593,15 +606,15 @@ public class JifPaciente extends javax.swing.JInternalFrame {
     private javax.swing.ButtonGroup bgpAlergia;
     private javax.swing.ButtonGroup bgpEnfermedadCronica;
     private javax.swing.ButtonGroup bgpGenero;
-    private javax.swing.JButton btnBuscarPaciente;
-    private javax.swing.JButton btnCancelarProceso;
-    private javax.swing.JButton btnCerrarProceso;
-    private javax.swing.JButton btnEliminarPaciente;
-    private javax.swing.JButton btnGuardarPaciente;
-    private javax.swing.JButton btnLimpiarDatos;
-    private javax.swing.JButton btnNuevoPaciente;
-    private javax.swing.JComboBox<String> cmbEstado;
-    private javax.swing.JComboBox<String> cmbGrupoSanguineo;
+    public javax.swing.JButton btnBuscarPaciente;
+    public javax.swing.JButton btnCancelarProceso;
+    public javax.swing.JButton btnCerrarProceso;
+    public javax.swing.JButton btnEliminarPaciente;
+    public javax.swing.JButton btnGuardarPaciente;
+    public javax.swing.JButton btnLimpiarDatos;
+    public javax.swing.JButton btnNuevoPaciente;
+    public javax.swing.JComboBox<String> cmbEstado;
+    public javax.swing.JComboBox<String> cmbGrupoSanguineo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -615,6 +628,7 @@ public class JifPaciente extends javax.swing.JInternalFrame {
     private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
+    private javax.swing.JLabel jLabel22;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
@@ -626,27 +640,28 @@ public class JifPaciente extends javax.swing.JInternalFrame {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
-    private com.toedter.calendar.JDateChooser jdcFechaNacimiento;
+    public com.toedter.calendar.JDateChooser jdcFechaNacimiento;
+    public com.toedter.calendar.JDateChooser jdcFechaRegistro;
     private javax.swing.JPanel pnlInformacionMedica;
     private javax.swing.JPanel pnlInformacionPersonal;
-    private javax.swing.JRadioButton rdbFemenino;
-    private javax.swing.JRadioButton rdbMasculino;
-    private javax.swing.JRadioButton rdbNoAlergia;
-    private javax.swing.JRadioButton rdbNoEnfermedad;
-    private javax.swing.JRadioButton rdbSiAlergia;
-    private javax.swing.JRadioButton rdbSiEnfermedad;
-    private javax.swing.JTable tblConsultasMedicas;
-    private javax.swing.JTextField txtAlergia;
-    private javax.swing.JTextField txtAltura;
-    private javax.swing.JTextField txtApellidoMaterno;
-    private javax.swing.JTextField txtApellidoPaterno;
-    private javax.swing.JTextField txtCURP;
-    private javax.swing.JTextField txtCorreoElectronico;
-    private javax.swing.JTextField txtDireccion;
-    private javax.swing.JTextField txtEnfermedadCronica;
-    private javax.swing.JTextField txtNombre;
-    private javax.swing.JTextField txtPeso;
-    private javax.swing.JTextField txtTelefono;
-    private javax.swing.JTextField txtTelefonoEmergencia;
+    public javax.swing.JRadioButton rdbFemenino;
+    public javax.swing.JRadioButton rdbMasculino;
+    public javax.swing.JRadioButton rdbNoAlergia;
+    public javax.swing.JRadioButton rdbNoEnfermedad;
+    public javax.swing.JRadioButton rdbSiAlergia;
+    public javax.swing.JRadioButton rdbSiEnfermedad;
+    public javax.swing.JTable tblConsultasMedicas;
+    public javax.swing.JTextField txtAlergia;
+    public javax.swing.JTextField txtAltura;
+    public javax.swing.JTextField txtApellidoMaterno;
+    public javax.swing.JTextField txtApellidoPaterno;
+    public javax.swing.JTextField txtCURP;
+    public javax.swing.JTextField txtCorreoElectronico;
+    public javax.swing.JTextField txtDireccion;
+    public javax.swing.JTextField txtEnfermedadCronica;
+    public javax.swing.JTextField txtNombre;
+    public javax.swing.JTextField txtPeso;
+    public javax.swing.JTextField txtTelefono;
+    public javax.swing.JTextField txtTelefonoEmergencia;
     // End of variables declaration//GEN-END:variables
 }

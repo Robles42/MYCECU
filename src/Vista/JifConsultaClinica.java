@@ -104,6 +104,11 @@ public class JifConsultaClinica extends javax.swing.JInternalFrame {
         btnCancelarProceso.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-cancelar.png"))); // NOI18N
         btnCancelarProceso.setText(" Cancelar proceso");
         btnCancelarProceso.setEnabled(false);
+        btnCancelarProceso.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCancelarProcesoActionPerformed(evt);
+            }
+        });
         jPanel1.add(btnCancelarProceso);
         btnCancelarProceso.setBounds(220, 70, 160, 50);
 
@@ -404,16 +409,20 @@ public class JifConsultaClinica extends javax.swing.JInternalFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnEliminarConsultaActionPerformed
 
+    private void btnCancelarProcesoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarProcesoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnCancelarProcesoActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnBuscarConsulta;
-    private javax.swing.JButton btnCancelarProceso;
-    private javax.swing.JButton btnCerrarProceso;
-    private javax.swing.JButton btnEliminarConsulta;
-    private javax.swing.JButton btnGuardarConsulta;
-    private javax.swing.JButton btnLimpiarDatos;
-    private javax.swing.JButton btnNuevaConsulta;
-    private javax.swing.JComboBox<String> cmbEstado;
+    public javax.swing.JButton btnBuscarConsulta;
+    public javax.swing.JButton btnCancelarProceso;
+    public javax.swing.JButton btnCerrarProceso;
+    public javax.swing.JButton btnEliminarConsulta;
+    public javax.swing.JButton btnGuardarConsulta;
+    public javax.swing.JButton btnLimpiarDatos;
+    public javax.swing.JButton btnNuevaConsulta;
+    public javax.swing.JComboBox<String> cmbEstado;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
@@ -432,20 +441,20 @@ public class JifConsultaClinica extends javax.swing.JInternalFrame {
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private com.toedter.calendar.JDateChooser jdcFechaConsulta;
+    public com.toedter.calendar.JDateChooser jdcFechaConsulta;
     private javax.swing.JPanel pnlConsulta;
-    private javax.swing.JSpinner spnHoraConsulta;
-    private javax.swing.JTextField txtApellidoMaternoDoctor;
-    private javax.swing.JTextField txtApellidoPaternoDoctor;
-    private javax.swing.JTextField txtCURP;
-    private javax.swing.JTextField txtCedulaProfesional;
-    private javax.swing.JTextField txtCorreoElectronico;
-    private javax.swing.JTextField txtDiagnosticoClinico;
-    private javax.swing.JTextField txtEspecialidadMedica;
-    private javax.swing.JTextField txtInformacionAdicional;
-    private javax.swing.JTextField txtMedicamentoRecetado;
-    private javax.swing.JTextField txtNombreDoctor;
-    private javax.swing.JTextField txtNumeroConsulta;
-    private javax.swing.JTextField txtTelefonoContacto;
+    public javax.swing.JSpinner spnHoraConsulta;
+    public javax.swing.JTextField txtApellidoMaternoDoctor;
+    public javax.swing.JTextField txtApellidoPaternoDoctor;
+    public javax.swing.JTextField txtCURP;
+    public javax.swing.JTextField txtCedulaProfesional;
+    public javax.swing.JTextField txtCorreoElectronico;
+    public javax.swing.JTextField txtDiagnosticoClinico;
+    public javax.swing.JTextField txtEspecialidadMedica;
+    public javax.swing.JTextField txtInformacionAdicional;
+    public javax.swing.JTextField txtMedicamentoRecetado;
+    public javax.swing.JTextField txtNombreDoctor;
+    public javax.swing.JTextField txtNumeroConsulta;
+    public javax.swing.JTextField txtTelefonoContacto;
     // End of variables declaration//GEN-END:variables
 }
