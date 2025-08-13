@@ -60,7 +60,6 @@ public class JifPaciente extends javax.swing.JInternalFrame {
         jLabel5 = new javax.swing.JLabel();
         txtNombre = new javax.swing.JTextField();
         pnlInformacionMedica = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
         rdbSiEnfermedad = new javax.swing.JRadioButton();
         rdbNoEnfermedad = new javax.swing.JRadioButton();
@@ -77,9 +76,14 @@ public class JifPaciente extends javax.swing.JInternalFrame {
         jLabel18 = new javax.swing.JLabel();
         txtTelefonoEmergencia = new javax.swing.JTextField();
         jLabel14 = new javax.swing.JLabel();
+        jLabel20 = new javax.swing.JLabel();
         btnGuardarPaciente = new javax.swing.JButton();
         btnBuscarPaciente = new javax.swing.JButton();
         btnCerrarProceso = new javax.swing.JButton();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tblConsultasMedicas = new javax.swing.JTable();
+        jPanel2 = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
 
         setBackground(new java.awt.Color(242, 244, 247));
         setIconifiable(true);
@@ -91,7 +95,7 @@ public class JifPaciente extends javax.swing.JInternalFrame {
 
         jPanel1.setBackground(new java.awt.Color(242, 244, 247));
         jPanel1.setEnabled(false);
-        jPanel1.setPreferredSize(new java.awt.Dimension(975, 810));
+        jPanel1.setPreferredSize(new java.awt.Dimension(975, 1055));
         jPanel1.setLayout(null);
 
         btnLimpiarDatos.setBackground(new java.awt.Color(55, 150, 115));
@@ -133,7 +137,7 @@ public class JifPaciente extends javax.swing.JInternalFrame {
             }
         });
         jPanel1.add(btnEliminarPaciente);
-        btnEliminarPaciente.setBounds(560, 730, 190, 50);
+        btnEliminarPaciente.setBounds(560, 980, 190, 50);
 
         txtTelefono.setBackground(new java.awt.Color(255, 255, 255));
         txtTelefono.setForeground(new java.awt.Color(0, 0, 0));
@@ -313,12 +317,6 @@ public class JifPaciente extends javax.swing.JInternalFrame {
         pnlInformacionMedica.setBackground(new java.awt.Color(255, 255, 255));
         pnlInformacionMedica.setLayout(null);
 
-        jLabel2.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel2.setText("Información médica:");
-        pnlInformacionMedica.add(jLabel2);
-        jLabel2.setBounds(10, 20, 220, 22);
-
         jLabel11.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         jLabel11.setForeground(new java.awt.Color(0, 0, 0));
         jLabel11.setText("¿Padece alguna enfermedad crónica o discapacidad? Si su respuesta es si, indique cuales padece:");
@@ -454,6 +452,12 @@ public class JifPaciente extends javax.swing.JInternalFrame {
         pnlInformacionMedica.add(jLabel14);
         jLabel14.setBounds(470, 230, 190, 17);
 
+        jLabel20.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel20.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel20.setText("Información médica:");
+        pnlInformacionMedica.add(jLabel20);
+        jLabel20.setBounds(10, 20, 220, 22);
+
         jPanel1.add(pnlInformacionMedica);
         pnlInformacionMedica.setBounds(30, 420, 920, 290);
 
@@ -464,7 +468,7 @@ public class JifPaciente extends javax.swing.JInternalFrame {
         btnGuardarPaciente.setText(" Guardar paciente");
         btnGuardarPaciente.setEnabled(false);
         jPanel1.add(btnGuardarPaciente);
-        btnGuardarPaciente.setBounds(770, 730, 180, 50);
+        btnGuardarPaciente.setBounds(770, 980, 180, 50);
 
         btnBuscarPaciente.setBackground(new java.awt.Color(55, 150, 115));
         btnBuscarPaciente.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
@@ -491,6 +495,34 @@ public class JifPaciente extends javax.swing.JInternalFrame {
         });
         jPanel1.add(btnCerrarProceso);
         btnCerrarProceso.setBounds(790, 70, 160, 50);
+
+        tblConsultasMedicas.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane2.setViewportView(tblConsultasMedicas);
+
+        jPanel1.add(jScrollPane2);
+        jScrollPane2.setBounds(60, 790, 870, 150);
+
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setLayout(null);
+
+        jLabel2.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel2.setText("Consultas médicas asociadas al paciente:");
+        jPanel2.add(jLabel2);
+        jLabel2.setBounds(10, 20, 390, 22);
+
+        jPanel1.add(jPanel2);
+        jPanel2.setBounds(30, 740, 920, 220);
 
         jScrollPane1.setViewportView(jPanel1);
 
@@ -582,6 +614,7 @@ public class JifPaciente extends javax.swing.JInternalFrame {
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
@@ -590,7 +623,9 @@ public class JifPaciente extends javax.swing.JInternalFrame {
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
     private com.toedter.calendar.JDateChooser jdcFechaNacimiento;
     private javax.swing.JPanel pnlInformacionMedica;
     private javax.swing.JPanel pnlInformacionPersonal;
@@ -600,6 +635,7 @@ public class JifPaciente extends javax.swing.JInternalFrame {
     private javax.swing.JRadioButton rdbNoEnfermedad;
     private javax.swing.JRadioButton rdbSiAlergia;
     private javax.swing.JRadioButton rdbSiEnfermedad;
+    private javax.swing.JTable tblConsultasMedicas;
     private javax.swing.JTextField txtAlergia;
     private javax.swing.JTextField txtAltura;
     private javax.swing.JTextField txtApellidoMaterno;
