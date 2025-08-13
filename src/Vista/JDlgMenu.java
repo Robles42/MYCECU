@@ -32,7 +32,9 @@ public class JDlgMenu extends javax.swing.JDialog {
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         JimPaciente = new javax.swing.JMenuItem();
+        jSeparator1 = new javax.swing.JPopupMenu.Separator();
         JimConsultaClinica = new javax.swing.JMenuItem();
+        jSeparator2 = new javax.swing.JPopupMenu.Separator();
         JimSalir = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -63,11 +65,18 @@ public class JDlgMenu extends javax.swing.JDialog {
             }
         });
         jMenu1.add(JimPaciente);
+        jMenu1.add(jSeparator1);
 
         JimConsultaClinica.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_C, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         JimConsultaClinica.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-consulta-clinica.png"))); // NOI18N
         JimConsultaClinica.setText("Emisión de consultas clínicas");
+        JimConsultaClinica.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                JimConsultaClinicaActionPerformed(evt);
+            }
+        });
         jMenu1.add(JimConsultaClinica);
+        jMenu1.add(jSeparator2);
 
         JimSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_S, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         JimSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-salir.png"))); // NOI18N
@@ -124,6 +133,24 @@ public class JDlgMenu extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_JimSalirActionPerformed
 
+    private void JimConsultaClinicaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JimConsultaClinicaActionPerformed
+        // TODO add your handling code here:
+        JifConsultaClinica jifConClin = new JifConsultaClinica();
+        
+        // Redimensionar el JInternalFrame
+        jifConClin.resize(1008, 485);
+        
+        // Centrar contenedor
+        java.awt.Dimension pantallaSize = this.pantalla.getSize();
+        java.awt.Dimension FrameSize = jifConClin.getSize();
+        jifConClin.setLocation((pantallaSize.width - FrameSize.width)/2,
+                (pantallaSize.height - FrameSize.height)/2);
+        
+        // Mostrar 
+        this.pantalla.add(jifConClin);
+        jifConClin.show();
+    }//GEN-LAST:event_JimConsultaClinicaActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -172,6 +199,8 @@ public class JDlgMenu extends javax.swing.JDialog {
     private javax.swing.JMenuItem JimSalir;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JPopupMenu.Separator jSeparator1;
+    private javax.swing.JPopupMenu.Separator jSeparator2;
     private javax.swing.JDesktopPane pantalla;
     // End of variables declaration//GEN-END:variables
 }

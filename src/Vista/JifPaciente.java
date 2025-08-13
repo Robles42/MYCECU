@@ -31,7 +31,6 @@ public class JifPaciente extends javax.swing.JInternalFrame {
         bgpAlergia = new javax.swing.ButtonGroup();
         jScrollPane1 = new javax.swing.JScrollPane();
         jPanel1 = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
         btnLimpiarDatos = new javax.swing.JButton();
         btnNuevoPaciente = new javax.swing.JButton();
         btnEliminarPaciente = new javax.swing.JButton();
@@ -39,29 +38,12 @@ public class JifPaciente extends javax.swing.JInternalFrame {
         jLabel8 = new javax.swing.JLabel();
         txtCorreoElectronico = new javax.swing.JTextField();
         jLabel9 = new javax.swing.JLabel();
-        txtPeso = new javax.swing.JTextField();
-        txtEnfermedadCronica = new javax.swing.JTextField();
-        jLabel11 = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
-        cmbEstados = new javax.swing.JComboBox<>();
+        cmbEstado = new javax.swing.JComboBox<>();
         jLabel13 = new javax.swing.JLabel();
-        rdbSiEnfermedad = new javax.swing.JRadioButton();
-        rdbNoEnfermedad = new javax.swing.JRadioButton();
         txtDireccion = new javax.swing.JTextField();
-        jLabel14 = new javax.swing.JLabel();
-        rdbSiAlergia = new javax.swing.JRadioButton();
-        rdbNoAlergia = new javax.swing.JRadioButton();
-        jLabel15 = new javax.swing.JLabel();
-        cmbGrupoSanguineo = new javax.swing.JComboBox<>();
-        txtAlergia = new javax.swing.JTextField();
-        jLabel16 = new javax.swing.JLabel();
-        txtTelefonoEmergencia = new javax.swing.JTextField();
-        jLabel17 = new javax.swing.JLabel();
-        jLabel18 = new javax.swing.JLabel();
-        txtAltura = new javax.swing.JTextField();
         jLabel10 = new javax.swing.JLabel();
-        btnBuscarPaciente = new javax.swing.JButton();
-        btnCancelarRegistro = new javax.swing.JButton();
+        btnCancelarProceso = new javax.swing.JButton();
         pnlInformacionPersonal = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
@@ -78,29 +60,42 @@ public class JifPaciente extends javax.swing.JInternalFrame {
         jLabel5 = new javax.swing.JLabel();
         txtNombre = new javax.swing.JTextField();
         pnlInformacionMedica = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel11 = new javax.swing.JLabel();
+        rdbSiEnfermedad = new javax.swing.JRadioButton();
+        rdbNoEnfermedad = new javax.swing.JRadioButton();
+        txtEnfermedadCronica = new javax.swing.JTextField();
+        rdbNoAlergia = new javax.swing.JRadioButton();
+        rdbSiAlergia = new javax.swing.JRadioButton();
+        jLabel15 = new javax.swing.JLabel();
+        txtAlergia = new javax.swing.JTextField();
+        cmbGrupoSanguineo = new javax.swing.JComboBox<>();
+        jLabel16 = new javax.swing.JLabel();
+        txtPeso = new javax.swing.JTextField();
+        jLabel17 = new javax.swing.JLabel();
+        txtAltura = new javax.swing.JTextField();
+        jLabel18 = new javax.swing.JLabel();
+        txtTelefonoEmergencia = new javax.swing.JTextField();
+        jLabel14 = new javax.swing.JLabel();
         btnGuardarPaciente = new javax.swing.JButton();
+        btnBuscarPaciente = new javax.swing.JButton();
+        btnCerrarProceso = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(242, 244, 247));
         setIconifiable(true);
         setMaximizable(true);
-        setPreferredSize(new java.awt.Dimension(28, 36));
+        setPreferredSize(new java.awt.Dimension(1000, 500));
         getContentPane().setLayout(null);
 
         jScrollPane1.setPreferredSize(new java.awt.Dimension(1000, 460));
 
         jPanel1.setBackground(new java.awt.Color(242, 244, 247));
         jPanel1.setEnabled(false);
-        jPanel1.setPreferredSize(new java.awt.Dimension(975, 800));
+        jPanel1.setPreferredSize(new java.awt.Dimension(975, 810));
         jPanel1.setLayout(null);
 
-        jLabel2.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel2.setText("Información médica:");
-        jPanel1.add(jLabel2);
-        jLabel2.setBounds(40, 440, 220, 22);
-
         btnLimpiarDatos.setBackground(new java.awt.Color(55, 150, 115));
-        btnLimpiarDatos.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        btnLimpiarDatos.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         btnLimpiarDatos.setForeground(new java.awt.Color(255, 255, 255));
         btnLimpiarDatos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-limpiar.png"))); // NOI18N
         btnLimpiarDatos.setText("Limpiar datos");
@@ -111,12 +106,12 @@ public class JifPaciente extends javax.swing.JInternalFrame {
             }
         });
         jPanel1.add(btnLimpiarDatos);
-        btnLimpiarDatos.setBounds(450, 70, 180, 50);
+        btnLimpiarDatos.setBounds(410, 70, 160, 50);
 
         btnNuevoPaciente.setBackground(new java.awt.Color(55, 150, 115));
-        btnNuevoPaciente.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        btnNuevoPaciente.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         btnNuevoPaciente.setForeground(new java.awt.Color(255, 255, 255));
-        btnNuevoPaciente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-nuevo.png"))); // NOI18N
+        btnNuevoPaciente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-nuevo-paciente.png"))); // NOI18N
         btnNuevoPaciente.setText("Nuevo paciente");
         btnNuevoPaciente.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -124,10 +119,10 @@ public class JifPaciente extends javax.swing.JInternalFrame {
             }
         });
         jPanel1.add(btnNuevoPaciente);
-        btnNuevoPaciente.setBounds(30, 70, 180, 50);
+        btnNuevoPaciente.setBounds(30, 70, 160, 50);
 
         btnEliminarPaciente.setBackground(new java.awt.Color(55, 150, 115));
-        btnEliminarPaciente.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        btnEliminarPaciente.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         btnEliminarPaciente.setForeground(new java.awt.Color(255, 255, 255));
         btnEliminarPaciente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-eliminar.png"))); // NOI18N
         btnEliminarPaciente.setText("Eliminar paciente");
@@ -138,7 +133,7 @@ public class JifPaciente extends javax.swing.JInternalFrame {
             }
         });
         jPanel1.add(btnEliminarPaciente);
-        btnEliminarPaciente.setBounds(550, 730, 190, 50);
+        btnEliminarPaciente.setBounds(560, 730, 190, 50);
 
         txtTelefono.setBackground(new java.awt.Color(255, 255, 255));
         txtTelefono.setForeground(new java.awt.Color(0, 0, 0));
@@ -166,82 +161,29 @@ public class JifPaciente extends javax.swing.JInternalFrame {
         jPanel1.add(jLabel9);
         jLabel9.setBounds(500, 290, 140, 17);
 
-        txtPeso.setBackground(new java.awt.Color(255, 255, 255));
-        txtPeso.setForeground(new java.awt.Color(0, 0, 0));
-        txtPeso.setEnabled(false);
-        txtPeso.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtPesoActionPerformed(evt);
-            }
-        });
-        jPanel1.add(txtPeso);
-        txtPeso.setBounds(260, 670, 100, 22);
-
-        txtEnfermedadCronica.setBackground(new java.awt.Color(255, 255, 255));
-        txtEnfermedadCronica.setForeground(new java.awt.Color(0, 0, 0));
-        txtEnfermedadCronica.setEnabled(false);
-        txtEnfermedadCronica.setSelectionColor(new java.awt.Color(55, 150, 115));
-        txtEnfermedadCronica.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtEnfermedadCronicaActionPerformed(evt);
-            }
-        });
-        jPanel1.add(txtEnfermedadCronica);
-        txtEnfermedadCronica.setBounds(40, 520, 900, 22);
-
-        jLabel11.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
-        jLabel11.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel11.setText("¿Padece alguna enfermedad crónica o discapacidad? Si su respuesta es si, indique cuales padece:");
-        jPanel1.add(jLabel11);
-        jLabel11.setBounds(40, 470, 640, 17);
-
         jLabel12.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         jLabel12.setForeground(new java.awt.Color(0, 0, 0));
         jLabel12.setText("Estado:");
         jPanel1.add(jLabel12);
         jLabel12.setBounds(500, 350, 140, 17);
 
-        cmbEstados.setBackground(new java.awt.Color(255, 255, 255));
-        cmbEstados.setForeground(new java.awt.Color(0, 0, 0));
-        cmbEstados.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Aguascalientes", "Baja California", "Baja California Sur", "Campeche", "Chiapas", "Chihuahua", "Ciudad de México", "Coahuila", "Colima", "Durango", "Guanajuato", "Guerrero", "Hidalgo", "Jalisco", "Estado de México", "Michoacán", "Morelos", "Nayarit", "Nuevo León", "Oaxaca", "Puebla", "Querétaro", "Quintana Roo", "San Luis Potosí", "Sinaloa", "Sonora", "Tabasco", "Tamaulipas", "Tlaxcala", "Veracruz", "Yucatán", "Zacatecas" }));
-        cmbEstados.setEnabled(false);
-        cmbEstados.addActionListener(new java.awt.event.ActionListener() {
+        cmbEstado.setBackground(new java.awt.Color(255, 255, 255));
+        cmbEstado.setForeground(new java.awt.Color(0, 0, 0));
+        cmbEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Aguascalientes", "Baja California", "Baja California Sur", "Campeche", "Chiapas", "Chihuahua", "Ciudad de México", "Coahuila", "Colima", "Durango", "Guanajuato", "Guerrero", "Hidalgo", "Jalisco", "Estado de México", "Michoacán", "Morelos", "Nayarit", "Nuevo León", "Oaxaca", "Puebla", "Querétaro", "Quintana Roo", "San Luis Potosí", "Sinaloa", "Sonora", "Tabasco", "Tamaulipas", "Tlaxcala", "Veracruz", "Yucatán", "Zacatecas" }));
+        cmbEstado.setEnabled(false);
+        cmbEstado.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                cmbEstadosActionPerformed(evt);
+                cmbEstadoActionPerformed(evt);
             }
         });
-        jPanel1.add(cmbEstados);
-        cmbEstados.setBounds(500, 370, 210, 22);
+        jPanel1.add(cmbEstado);
+        cmbEstado.setBounds(500, 370, 210, 22);
 
         jLabel13.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         jLabel13.setForeground(new java.awt.Color(0, 0, 0));
         jLabel13.setText("Direccion:");
         jPanel1.add(jLabel13);
         jLabel13.setBounds(40, 350, 140, 17);
-
-        bgpEnfermedadCronica.add(rdbSiEnfermedad);
-        rdbSiEnfermedad.setForeground(new java.awt.Color(0, 0, 0));
-        rdbSiEnfermedad.setText("Si");
-        rdbSiEnfermedad.setEnabled(false);
-        rdbSiEnfermedad.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                rdbSiEnfermedadActionPerformed(evt);
-            }
-        });
-        jPanel1.add(rdbSiEnfermedad);
-        rdbSiEnfermedad.setBounds(40, 490, 80, 21);
-
-        bgpEnfermedadCronica.add(rdbNoEnfermedad);
-        rdbNoEnfermedad.setForeground(new java.awt.Color(0, 0, 0));
-        rdbNoEnfermedad.setText("No");
-        rdbNoEnfermedad.setEnabled(false);
-        rdbNoEnfermedad.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                rdbNoEnfermedadActionPerformed(evt);
-            }
-        });
-        jPanel1.add(rdbNoEnfermedad);
-        rdbNoEnfermedad.setBounds(90, 490, 80, 21);
 
         txtDireccion.setBackground(new java.awt.Color(255, 255, 255));
         txtDireccion.setForeground(new java.awt.Color(0, 0, 0));
@@ -250,115 +192,20 @@ public class JifPaciente extends javax.swing.JInternalFrame {
         jPanel1.add(txtDireccion);
         txtDireccion.setBounds(40, 370, 440, 22);
 
-        jLabel14.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
-        jLabel14.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel14.setText("Teléfono de emergencia:");
-        jPanel1.add(jLabel14);
-        jLabel14.setBounds(500, 650, 190, 17);
-
-        bgpAlergia.add(rdbSiAlergia);
-        rdbSiAlergia.setForeground(new java.awt.Color(0, 0, 0));
-        rdbSiAlergia.setText("Si");
-        rdbSiAlergia.setEnabled(false);
-        rdbSiAlergia.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                rdbSiAlergiaActionPerformed(evt);
-            }
-        });
-        jPanel1.add(rdbSiAlergia);
-        rdbSiAlergia.setBounds(40, 580, 80, 21);
-
-        bgpAlergia.add(rdbNoAlergia);
-        rdbNoAlergia.setForeground(new java.awt.Color(0, 0, 0));
-        rdbNoAlergia.setText("No");
-        rdbNoAlergia.setEnabled(false);
-        rdbNoAlergia.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                rdbNoAlergiaActionPerformed(evt);
-            }
-        });
-        jPanel1.add(rdbNoAlergia);
-        rdbNoAlergia.setBounds(90, 580, 80, 21);
-
-        jLabel15.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
-        jLabel15.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel15.setText("¿Presenta alergía de algún tipo? Si su respuesta es si, indique cuales presenta:");
-        jPanel1.add(jLabel15);
-        jLabel15.setBounds(40, 560, 580, 17);
-
-        cmbGrupoSanguineo.setBackground(new java.awt.Color(255, 255, 255));
-        cmbGrupoSanguineo.setForeground(new java.awt.Color(0, 0, 0));
-        cmbGrupoSanguineo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O" }));
-        cmbGrupoSanguineo.setEnabled(false);
-        jPanel1.add(cmbGrupoSanguineo);
-        cmbGrupoSanguineo.setBounds(40, 670, 200, 22);
-
-        txtAlergia.setBackground(new java.awt.Color(255, 255, 255));
-        txtAlergia.setForeground(new java.awt.Color(0, 0, 0));
-        txtAlergia.setEnabled(false);
-        txtAlergia.setSelectionColor(new java.awt.Color(55, 150, 115));
-        jPanel1.add(txtAlergia);
-        txtAlergia.setBounds(40, 610, 900, 22);
-
-        jLabel16.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
-        jLabel16.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel16.setText("Grupo sanguíneo:");
-        jPanel1.add(jLabel16);
-        jLabel16.setBounds(40, 650, 130, 17);
-
-        txtTelefonoEmergencia.setBackground(new java.awt.Color(255, 255, 255));
-        txtTelefonoEmergencia.setForeground(new java.awt.Color(0, 0, 0));
-        txtTelefonoEmergencia.setEnabled(false);
-        txtTelefonoEmergencia.setSelectionColor(new java.awt.Color(55, 150, 115));
-        jPanel1.add(txtTelefonoEmergencia);
-        txtTelefonoEmergencia.setBounds(500, 670, 440, 22);
-
-        jLabel17.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
-        jLabel17.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel17.setText("Peso (kg):");
-        jPanel1.add(jLabel17);
-        jLabel17.setBounds(260, 650, 130, 17);
-
-        jLabel18.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
-        jLabel18.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel18.setText("Altura (m):");
-        jPanel1.add(jLabel18);
-        jLabel18.setBounds(380, 650, 90, 17);
-
-        txtAltura.setBackground(new java.awt.Color(255, 255, 255));
-        txtAltura.setForeground(new java.awt.Color(0, 0, 0));
-        txtAltura.setEnabled(false);
-        txtAltura.setSelectionColor(new java.awt.Color(55, 150, 115));
-        jPanel1.add(txtAltura);
-        txtAltura.setBounds(380, 670, 100, 22);
-
         jLabel10.setFont(new java.awt.Font("Tahoma", 1, 36)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(55, 150, 115));
         jLabel10.setText("Paciente");
         jPanel1.add(jLabel10);
-        jLabel10.setBounds(430, 10, 180, 44);
+        jLabel10.setBounds(410, 10, 180, 44);
 
-        btnBuscarPaciente.setBackground(new java.awt.Color(55, 150, 115));
-        btnBuscarPaciente.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
-        btnBuscarPaciente.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscarPaciente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-buscar.png"))); // NOI18N
-        btnBuscarPaciente.setText("Buscar paciente");
-        btnBuscarPaciente.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnBuscarPacienteActionPerformed(evt);
-            }
-        });
-        jPanel1.add(btnBuscarPaciente);
-        btnBuscarPaciente.setBounds(660, 70, 180, 50);
-
-        btnCancelarRegistro.setBackground(new java.awt.Color(55, 150, 115));
-        btnCancelarRegistro.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
-        btnCancelarRegistro.setForeground(new java.awt.Color(255, 255, 255));
-        btnCancelarRegistro.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-cancelar.png"))); // NOI18N
-        btnCancelarRegistro.setText("Cancelar registro");
-        btnCancelarRegistro.setEnabled(false);
-        jPanel1.add(btnCancelarRegistro);
-        btnCancelarRegistro.setBounds(240, 70, 180, 50);
+        btnCancelarProceso.setBackground(new java.awt.Color(55, 150, 115));
+        btnCancelarProceso.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        btnCancelarProceso.setForeground(new java.awt.Color(255, 255, 255));
+        btnCancelarProceso.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-cancelar.png"))); // NOI18N
+        btnCancelarProceso.setText(" Cancelar proceso");
+        btnCancelarProceso.setEnabled(false);
+        jPanel1.add(btnCancelarProceso);
+        btnCancelarProceso.setBounds(220, 70, 160, 50);
 
         pnlInformacionPersonal.setBackground(new java.awt.Color(255, 255, 255));
         pnlInformacionPersonal.setLayout(null);
@@ -461,32 +308,189 @@ public class JifPaciente extends javax.swing.JInternalFrame {
         txtNombre.setBounds(10, 60, 440, 22);
 
         jPanel1.add(pnlInformacionPersonal);
-        pnlInformacionPersonal.setBounds(30, 140, 920, 280);
+        pnlInformacionPersonal.setBounds(30, 140, 920, 270);
 
         pnlInformacionMedica.setBackground(new java.awt.Color(255, 255, 255));
+        pnlInformacionMedica.setLayout(null);
 
-        javax.swing.GroupLayout pnlInformacionMedicaLayout = new javax.swing.GroupLayout(pnlInformacionMedica);
-        pnlInformacionMedica.setLayout(pnlInformacionMedicaLayout);
-        pnlInformacionMedicaLayout.setHorizontalGroup(
-            pnlInformacionMedicaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 920, Short.MAX_VALUE)
-        );
-        pnlInformacionMedicaLayout.setVerticalGroup(
-            pnlInformacionMedicaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 280, Short.MAX_VALUE)
-        );
+        jLabel2.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel2.setText("Información médica:");
+        pnlInformacionMedica.add(jLabel2);
+        jLabel2.setBounds(10, 20, 220, 22);
+
+        jLabel11.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel11.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel11.setText("¿Padece alguna enfermedad crónica o discapacidad? Si su respuesta es si, indique cuales padece:");
+        pnlInformacionMedica.add(jLabel11);
+        jLabel11.setBounds(10, 50, 640, 17);
+
+        bgpEnfermedadCronica.add(rdbSiEnfermedad);
+        rdbSiEnfermedad.setForeground(new java.awt.Color(0, 0, 0));
+        rdbSiEnfermedad.setText("Si");
+        rdbSiEnfermedad.setEnabled(false);
+        rdbSiEnfermedad.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                rdbSiEnfermedadActionPerformed(evt);
+            }
+        });
+        pnlInformacionMedica.add(rdbSiEnfermedad);
+        rdbSiEnfermedad.setBounds(10, 70, 80, 21);
+
+        bgpEnfermedadCronica.add(rdbNoEnfermedad);
+        rdbNoEnfermedad.setForeground(new java.awt.Color(0, 0, 0));
+        rdbNoEnfermedad.setText("No");
+        rdbNoEnfermedad.setEnabled(false);
+        rdbNoEnfermedad.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                rdbNoEnfermedadActionPerformed(evt);
+            }
+        });
+        pnlInformacionMedica.add(rdbNoEnfermedad);
+        rdbNoEnfermedad.setBounds(60, 70, 80, 21);
+
+        txtEnfermedadCronica.setBackground(new java.awt.Color(255, 255, 255));
+        txtEnfermedadCronica.setForeground(new java.awt.Color(0, 0, 0));
+        txtEnfermedadCronica.setEnabled(false);
+        txtEnfermedadCronica.setSelectionColor(new java.awt.Color(55, 150, 115));
+        txtEnfermedadCronica.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtEnfermedadCronicaActionPerformed(evt);
+            }
+        });
+        pnlInformacionMedica.add(txtEnfermedadCronica);
+        txtEnfermedadCronica.setBounds(10, 100, 900, 22);
+
+        bgpAlergia.add(rdbNoAlergia);
+        rdbNoAlergia.setForeground(new java.awt.Color(0, 0, 0));
+        rdbNoAlergia.setText("No");
+        rdbNoAlergia.setEnabled(false);
+        rdbNoAlergia.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                rdbNoAlergiaActionPerformed(evt);
+            }
+        });
+        pnlInformacionMedica.add(rdbNoAlergia);
+        rdbNoAlergia.setBounds(60, 160, 80, 21);
+
+        bgpAlergia.add(rdbSiAlergia);
+        rdbSiAlergia.setForeground(new java.awt.Color(0, 0, 0));
+        rdbSiAlergia.setText("Si");
+        rdbSiAlergia.setEnabled(false);
+        rdbSiAlergia.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                rdbSiAlergiaActionPerformed(evt);
+            }
+        });
+        pnlInformacionMedica.add(rdbSiAlergia);
+        rdbSiAlergia.setBounds(10, 160, 80, 21);
+
+        jLabel15.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel15.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel15.setText("¿Presenta alergía de algún tipo? Si su respuesta es si, indique cuales presenta:");
+        pnlInformacionMedica.add(jLabel15);
+        jLabel15.setBounds(10, 140, 580, 17);
+
+        txtAlergia.setBackground(new java.awt.Color(255, 255, 255));
+        txtAlergia.setForeground(new java.awt.Color(0, 0, 0));
+        txtAlergia.setEnabled(false);
+        txtAlergia.setSelectionColor(new java.awt.Color(55, 150, 115));
+        pnlInformacionMedica.add(txtAlergia);
+        txtAlergia.setBounds(10, 190, 900, 22);
+
+        cmbGrupoSanguineo.setBackground(new java.awt.Color(255, 255, 255));
+        cmbGrupoSanguineo.setForeground(new java.awt.Color(0, 0, 0));
+        cmbGrupoSanguineo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O" }));
+        cmbGrupoSanguineo.setEnabled(false);
+        pnlInformacionMedica.add(cmbGrupoSanguineo);
+        cmbGrupoSanguineo.setBounds(10, 250, 200, 22);
+
+        jLabel16.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel16.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel16.setText("Grupo sanguíneo:");
+        pnlInformacionMedica.add(jLabel16);
+        jLabel16.setBounds(10, 230, 130, 17);
+
+        txtPeso.setBackground(new java.awt.Color(255, 255, 255));
+        txtPeso.setForeground(new java.awt.Color(0, 0, 0));
+        txtPeso.setEnabled(false);
+        txtPeso.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtPesoActionPerformed(evt);
+            }
+        });
+        pnlInformacionMedica.add(txtPeso);
+        txtPeso.setBounds(230, 250, 100, 22);
+
+        jLabel17.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel17.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel17.setText("Peso (kg):");
+        pnlInformacionMedica.add(jLabel17);
+        jLabel17.setBounds(230, 230, 130, 17);
+
+        txtAltura.setBackground(new java.awt.Color(255, 255, 255));
+        txtAltura.setForeground(new java.awt.Color(0, 0, 0));
+        txtAltura.setEnabled(false);
+        txtAltura.setSelectionColor(new java.awt.Color(55, 150, 115));
+        pnlInformacionMedica.add(txtAltura);
+        txtAltura.setBounds(350, 250, 100, 22);
+
+        jLabel18.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel18.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel18.setText("Altura (m):");
+        pnlInformacionMedica.add(jLabel18);
+        jLabel18.setBounds(350, 230, 90, 17);
+
+        txtTelefonoEmergencia.setBackground(new java.awt.Color(255, 255, 255));
+        txtTelefonoEmergencia.setForeground(new java.awt.Color(0, 0, 0));
+        txtTelefonoEmergencia.setEnabled(false);
+        txtTelefonoEmergencia.setSelectionColor(new java.awt.Color(55, 150, 115));
+        pnlInformacionMedica.add(txtTelefonoEmergencia);
+        txtTelefonoEmergencia.setBounds(470, 250, 440, 22);
+
+        jLabel14.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel14.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel14.setText("Teléfono de emergencia:");
+        pnlInformacionMedica.add(jLabel14);
+        jLabel14.setBounds(470, 230, 190, 17);
 
         jPanel1.add(pnlInformacionMedica);
-        pnlInformacionMedica.setBounds(30, 440, 920, 280);
+        pnlInformacionMedica.setBounds(30, 420, 920, 290);
 
         btnGuardarPaciente.setBackground(new java.awt.Color(55, 150, 115));
-        btnGuardarPaciente.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        btnGuardarPaciente.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         btnGuardarPaciente.setForeground(new java.awt.Color(255, 255, 255));
         btnGuardarPaciente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-guardar.png"))); // NOI18N
-        btnGuardarPaciente.setText("Guardar paciente");
+        btnGuardarPaciente.setText(" Guardar paciente");
         btnGuardarPaciente.setEnabled(false);
         jPanel1.add(btnGuardarPaciente);
         btnGuardarPaciente.setBounds(770, 730, 180, 50);
+
+        btnBuscarPaciente.setBackground(new java.awt.Color(55, 150, 115));
+        btnBuscarPaciente.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        btnBuscarPaciente.setForeground(new java.awt.Color(255, 255, 255));
+        btnBuscarPaciente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-buscar.png"))); // NOI18N
+        btnBuscarPaciente.setText("Buscar paciente");
+        btnBuscarPaciente.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarPacienteActionPerformed(evt);
+            }
+        });
+        jPanel1.add(btnBuscarPaciente);
+        btnBuscarPaciente.setBounds(600, 70, 160, 50);
+
+        btnCerrarProceso.setBackground(new java.awt.Color(55, 150, 115));
+        btnCerrarProceso.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        btnCerrarProceso.setForeground(new java.awt.Color(255, 255, 255));
+        btnCerrarProceso.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-cerrar.png"))); // NOI18N
+        btnCerrarProceso.setText(" Cerrar proceso");
+        btnCerrarProceso.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCerrarProcesoActionPerformed(evt);
+            }
+        });
+        jPanel1.add(btnCerrarProceso);
+        btnCerrarProceso.setBounds(790, 70, 160, 50);
 
         jScrollPane1.setViewportView(jPanel1);
 
@@ -528,13 +532,13 @@ public class JifPaciente extends javax.swing.JInternalFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtEnfermedadCronicaActionPerformed
 
-    private void cmbEstadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbEstadosActionPerformed
+    private void cmbEstadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbEstadoActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_cmbEstadosActionPerformed
+    }//GEN-LAST:event_cmbEstadoActionPerformed
 
-    private void btnBuscarPacienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarPacienteActionPerformed
+    private void btnCerrarProcesoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarProcesoActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnBuscarPacienteActionPerformed
+    }//GEN-LAST:event_btnCerrarProcesoActionPerformed
 
     private void btnEliminarPacienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarPacienteActionPerformed
         // TODO add your handling code here:
@@ -548,18 +552,23 @@ public class JifPaciente extends javax.swing.JInternalFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_rdbMasculinoActionPerformed
 
+    private void btnBuscarPacienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarPacienteActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnBuscarPacienteActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.ButtonGroup bgpAlergia;
     private javax.swing.ButtonGroup bgpEnfermedadCronica;
     private javax.swing.ButtonGroup bgpGenero;
     private javax.swing.JButton btnBuscarPaciente;
-    private javax.swing.JButton btnCancelarRegistro;
+    private javax.swing.JButton btnCancelarProceso;
+    private javax.swing.JButton btnCerrarProceso;
     private javax.swing.JButton btnEliminarPaciente;
     private javax.swing.JButton btnGuardarPaciente;
     private javax.swing.JButton btnLimpiarDatos;
     private javax.swing.JButton btnNuevoPaciente;
-    private javax.swing.JComboBox<String> cmbEstados;
+    private javax.swing.JComboBox<String> cmbEstado;
     private javax.swing.JComboBox<String> cmbGrupoSanguineo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
