@@ -9,7 +9,6 @@ package Modelo;
  * @author marko
  */
 public class Paciente {
-    private int id;
     private String nombre;
     private String curp;
     private String apellidoMaterno;
@@ -31,8 +30,7 @@ public class Paciente {
     
     // Metodos constructores
     
-    public Paciente(int id, String nombre, String curp, String apellidoMaterno, String apellidoPaterno, String genero, String fechaNac, String telefono, String correo, String direccion, String estado, String fechaReg, String enfermedad, String alergia, String grupoSanguineo, float peso, float altura, String telefonoEmergencia) {
-        this.id = id;
+    public Paciente(String nombre, String curp, String apellidoMaterno, String apellidoPaterno, String genero, String fechaNac, String telefono, String correo, String direccion, String estado, String fechaReg, String enfermedad, String alergia, String grupoSanguineo, float peso, float altura, String telefonoEmergencia) {
         this.nombre = nombre;
         this.curp = curp;
         this.apellidoMaterno = apellidoMaterno;
@@ -53,7 +51,6 @@ public class Paciente {
     }
     
     public Paciente() {
-        this.id = 0;
         this.nombre = "";
         this.curp = "";
         this.apellidoMaterno = "";
@@ -76,14 +73,6 @@ public class Paciente {
     
 
     // Metodos setters getters
-    
-    public int getId() {
-        return id;
-    }
-    
-    public void setId(int id) {
-        this.id = id;
-    }
 
     public String getNombre() {
         return nombre;

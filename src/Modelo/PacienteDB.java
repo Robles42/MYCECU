@@ -20,12 +20,12 @@ public class PacienteDB extends ManejadorDB{
     @Override
     public int crearTabla() {
         this.strConsulta = "create table if not exists paciente("+
-                "idPaciente int auto_increment primary key, id int, nombre varchar(100), curp char(18), apellidoMaterno varchar(50), " +
+                "idPaciente int auto_increment primary key, nombre varchar(100), curp char(18), apellidoMaterno varchar(50), " +
                 "apellidoPaterno varchar(50), genero varchar(2), fechaNac Date, " +
                 "telefono varchar(20), correo varchar(40), direccion varchar(40), " +
                 "estado varchar(40), fechaReg date, enfermedad varchar(500), " +
                 "alergia varchar(500), grupoSanguineo varchar(5), peso float, " +
-                "altura float, telefonoEmergencia varchar(20), activar int default 0);";
+                "altura float, telefonoEmergencia varchar(20), activar int default 0)Engine = InnoDB;";
         int fila = 0;
         try{
             if(this.abrir()){
@@ -47,30 +47,29 @@ public class PacienteDB extends ManejadorDB{
         int fila = 0;
         Paciente p = (Paciente) obj;
         
-        this.strConsulta = "insert into paciente values(null,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
+        this.strConsulta = "insert into paciente values(null,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
         
         this.abrir();
         try{
             this.pstm = this.conexion.prepareStatement(this.strConsulta);
-            this.pstm.setInt(1, p.getId());
-            this.pstm.setString(2, p.getNombre());
-            this.pstm.setString(3, p.getCurp());
-            this.pstm.setString(4, p.getApellidoMaterno());
-            this.pstm.setString(5, p.getApellidoPaterno());
-            this.pstm.setString(6, p.getGenero());
-            this.pstm.setString(7, p.getFechaNac());
-            this.pstm.setString(8, p.getTelefono());
-            this.pstm.setString(9, p.getCorreo());
-            this.pstm.setString(10, p.getDireccion());
-            this.pstm.setString(11, p.getEstado());
-            this.pstm.setString(12, p.getFechaReg());
-            this.pstm.setString(13, p.getEnfermedad());
-            this.pstm.setString(14, p.getAlergia());
-            this.pstm.setString(15, p.getGrupoSanguineo());
-            this.pstm.setFloat(16, p.getPeso());
-            this.pstm.setFloat(17, p.getAltura());
-            this.pstm.setString(18, p.getTelefonoEmergencia());
-            this.pstm.setInt(19, 0);
+            this.pstm.setString(1, p.getNombre());
+            this.pstm.setString(2, p.getCurp());
+            this.pstm.setString(3, p.getApellidoMaterno());
+            this.pstm.setString(4, p.getApellidoPaterno());
+            this.pstm.setString(5, p.getGenero());
+            this.pstm.setString(6, p.getFechaNac());
+            this.pstm.setString(7, p.getTelefono());
+            this.pstm.setString(8, p.getCorreo());
+            this.pstm.setString(9, p.getDireccion());
+            this.pstm.setString(10, p.getEstado());
+            this.pstm.setString(11, p.getFechaReg());
+            this.pstm.setString(12, p.getEnfermedad());
+            this.pstm.setString(13, p.getAlergia());
+            this.pstm.setString(14, p.getGrupoSanguineo());
+            this.pstm.setFloat(15, p.getPeso());
+            this.pstm.setFloat(16, p.getAltura());
+            this.pstm.setString(17, p.getTelefonoEmergencia());
+            this.pstm.setInt(18, 0);
             
             fila = this.pstm.executeUpdate();
              this.cerrar();
@@ -88,7 +87,7 @@ public class PacienteDB extends ManejadorDB{
 
     Paciente p = (Paciente) obj;
     String sql = "UPDATE paciente SET telefono = ?, correo = ?, direccion = ?, estado = ?, enfermedad = ?, alergia = ?, peso = ?, altura = ?" +
-                 "WHERE id = ? AND activar = 0";
+                 "WHERE curp = ? AND activar = 0";
 
     int filasAfectadas = 0;
 
@@ -106,7 +105,7 @@ public class PacienteDB extends ManejadorDB{
         filasAfectadas = pstm.executeUpdate();
 
         if (filasAfectadas == 0) {
-            System.out.println("No se actualizó ninguna fila: verifica que el id exista y tenga status=0.");
+            System.out.println("No se actualizó ninguna fila: verifica que la curp esté bien escrita y tenga status=0.");
         }
     } catch (SQLException e) {
         filasAfectadas = -1;
@@ -124,11 +123,11 @@ public class PacienteDB extends ManejadorDB{
         
         int fila =0;
         Paciente p = (Paciente) obj;
-        this.strConsulta = "update cotizacion set activar=0 where id =?";
+        this.strConsulta = "update paciente set activar=0 where curp =?";
         this.abrir();
             try{
                 this.pstm = this.conexion.prepareStatement(this.strConsulta);
-                this.pstm.setInt(1,p.getId());
+                this.pstm.setString(1,p.getCurp());
                 
                 
                 fila = this.pstm.executeUpdate();
@@ -146,11 +145,11 @@ public class PacienteDB extends ManejadorDB{
         
         int fila =0;
         Paciente p = (Paciente) obj;
-        this.strConsulta = "update cotizacion set status=1 where folio =?";
+        this.strConsulta = "update paciente set activar=1 where curp =?";
         this.abrir();
             try{
                 this.pstm = this.conexion.prepareStatement(this.strConsulta);
-                this.pstm.setInt(1,p.getId());
+                this.pstm.setString(1,p.getCurp());
                 
                 
                 fila = this.pstm.executeUpdate();
@@ -167,31 +166,31 @@ public class PacienteDB extends ManejadorDB{
         if(!(obj instanceof Paciente)) return 0;
         
         Paciente p = (Paciente) obj;
-        this.strConsulta = "SELECT * FROM cotizacion WHERE status = 0 and folio = ?";
+        this.strConsulta = "SELECT * FROM paciente WHERE activar = 0 and curp = ?";
         this.abrir();
         try{
             this.pstm = this.conexion.prepareStatement(this.strConsulta);
-            this.pstm.setInt(1, p.getId());
+            this.pstm.setString(1, p.getCurp());
             registros = this.pstm.executeQuery();
             if(registros.next()){
                 
-                p.setNombre(registros.getString("Nombre"));
-                p.setApellidoMaterno(registros.getString("Materno"));
-                p.setApellidoPaterno(registros.getString("Paterno"));
-                p.setTelefono(registros.getString("Telefono"));
-                p.setDireccion(registros.getString("Direccion"));
-                p.setCurp(registros.getString("CURP"));
-                p.setGenero(registros.getString("Genero"));
-                p.setFechaNac(registros.getString("Fecha de nacimiento"));
-                p.setCorreo(registros.getString("Correo"));
-                p.setEstado(registros.getString("Estado"));
-                p.setFechaReg(registros.getString("Fecha de registro"));
-                p.setEnfermedad(registros.getString("Enfermedad"));
-                p.setAlergia(registros.getString("Alergia"));
-                p.setGrupoSanguineo(registros.getString("Grupo sanguineo"));
-                p.setPeso(registros.getFloat("Peso"));
-                p.setAltura(registros.getFloat("Altura"));
-                p.setTelefonoEmergencia(registros.getString("Telefono de emergencia"));
+                p.setNombre(registros.getString("nombre"));
+                p.setApellidoMaterno(registros.getString("apellidoMaterno"));
+                p.setApellidoPaterno(registros.getString("apellidoPaterno"));
+                p.setTelefono(registros.getString("telefono"));
+                p.setDireccion(registros.getString("direccion"));
+                p.setCurp(registros.getString("curp"));
+                p.setGenero(registros.getString("genero"));
+                p.setFechaNac(registros.getString("fechaNac"));
+                p.setCorreo(registros.getString("correo"));
+                p.setEstado(registros.getString("estado"));
+                p.setFechaReg(registros.getString("fechaReg"));
+                p.setEnfermedad(registros.getString("enfermedad"));
+                p.setAlergia(registros.getString("alergia"));
+                p.setGrupoSanguineo(registros.getString("grupoSanguineo"));
+                p.setPeso(registros.getFloat("peso"));
+                p.setAltura(registros.getFloat("altura"));
+                p.setTelefonoEmergencia(registros.getString("telefonoEmergencia"));
                 
             } else p = null;
             this.cerrar();
