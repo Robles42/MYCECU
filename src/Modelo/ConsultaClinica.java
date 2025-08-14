@@ -23,8 +23,9 @@ public class ConsultaClinica {
     private String diagnosticoClinico;
     private String medicamentoRecetado;
     private String informacionAdicional;
-
-    public ConsultaClinica(String numeroConsulta,String nombre, String apellidoMaterno, String apellidoPaterno, String especialidadMedica, String cedulaProfesional, String correo, String telefonoContacto, String estado, String fechaConsulta, String horaConsulta, String diagnosticoClinico, String medicamentoRecetado, String informacionAdicional) {
+    private int id_Paciente;
+    
+    public ConsultaClinica(String numeroConsulta,String nombre, String apellidoMaterno, String apellidoPaterno, String especialidadMedica, String cedulaProfesional, String correo, String telefonoContacto, String estado, String fechaConsulta, String horaConsulta, String diagnosticoClinico, String medicamentoRecetado, String informacionAdicional, int id_Paciente) {
         this.numeroConsulta = numeroConsulta;
         this.nombre = nombre;
         this.apellidoMaterno = apellidoMaterno;
@@ -39,6 +40,7 @@ public class ConsultaClinica {
         this.diagnosticoClinico = diagnosticoClinico;
         this.medicamentoRecetado = medicamentoRecetado;
         this.informacionAdicional = informacionAdicional;
+        this.id_Paciente = id_Paciente;
     }
     
     public ConsultaClinica() {
@@ -56,6 +58,7 @@ public class ConsultaClinica {
         this.diagnosticoClinico = "";
         this.medicamentoRecetado = "";
         this.informacionAdicional = "";
+        this.id_Paciente = -1;
     }
 
     public String getNumeroConsulta() {
@@ -169,6 +172,14 @@ public class ConsultaClinica {
 
     public void setInformacionAdicional(String informacionAdicional) {
         this.informacionAdicional = informacionAdicional;
+    }
+
+    public int getId_Paciente() {
+        return id_Paciente;
+    }
+
+    public void setId_Paciente(int id_Paciente) {
+        this.id_Paciente = id_Paciente;
     }
     
 }

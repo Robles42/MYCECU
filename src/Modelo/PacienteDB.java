@@ -20,7 +20,7 @@ public class PacienteDB extends ManejadorDB{
     @Override
     public int crearTabla() {
         this.strConsulta = "create table if not exists paciente("+
-                "idPaciente int auto_increment primary key, nombre varchar(100), curp char(18), apellidoMaterno varchar(50), " +
+                "idPaciente int auto_increment primary key, nombre varchar(100), curp char(18) unique, apellidoMaterno varchar(50), " +
                 "apellidoPaterno varchar(50), genero varchar(2), fechaNac Date, " +
                 "telefono varchar(20), correo varchar(40), direccion varchar(40), " +
                 "estado varchar(40), fechaReg date, enfermedad varchar(500), " +
@@ -101,6 +101,7 @@ public class PacienteDB extends ManejadorDB{
         pstm.setString(6, p.getAlergia());
         pstm.setFloat(7, p.getPeso());
         pstm.setFloat(8, p.getAltura());
+        pstm.setString(9, p.getCurp());
 
         filasAfectadas = pstm.executeUpdate();
 

@@ -20,13 +20,13 @@ public class ConsultaClinicaDB extends ManejadorDB{
     
     @Override
     public int crearTabla() {
-        this.strConsulta = "create table if not exists consultaClinica("+
+        this.strConsulta = "create table if not exists consultaClinica ("+
                 "id int auto_increment primary key, numeroConsulta varchar(20), nombre varchar(100), " +
-                "apellidoMaterno varchar(50), apellidoPaterno(50), especialidadMedica varchar(100), " +
-                "cedulaProfesional varchar(50), correo varchar(40, telefonoContacto varchar(20), " +
+                "apellidoMaterno varchar(50), apellidoPaterno varchar(50), especialidadMedica varchar(100), " +
+                "cedulaProfesional varchar(50), correo varchar(40), telefonoContacto varchar(20), " +
                 "estado varchar(40), fechaConsulta DATE, horaConsulta TIME, diagnosticoClinico varchar(1000), " +
                 "medicamentoRecetado varchar(1000), informacionAdicional varchar(1000) null, activar int default 0, " +
-                "id_paciente int, foreign key (id_paciente) references paciente (idPaciente) on delete cascade "+
+                "id_paciente int, foreign key (id_paciente) references paciente(idPaciente) on delete cascade "+
                 "on update cascade) Engine = InnoDB;";
         
         int fila = 0;
@@ -49,8 +49,11 @@ public class ConsultaClinicaDB extends ManejadorDB{
         
         int fila = 0;
         ConsultaClinica p = (ConsultaClinica) obj;
-        
-        this.strConsulta = "insert into paciente values(null,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
+        this.strConsulta = "INSERT INTO consultaClinica (" +
+    "numeroConsulta, nombre, apellidoMaterno, apellidoPaterno, especialidadMedica, " +
+    "cedulaProfesional, correo, telefonoContacto, estado, fechaConsulta, horaConsulta, " +
+    "diagnosticoClinico, medicamentoRecetado, informacionAdicional, id_paciente, activar" +
+") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         
         this.abrir();
         try{
@@ -69,7 +72,8 @@ public class ConsultaClinicaDB extends ManejadorDB{
             this.pstm.setString(12, p.getDiagnosticoClinico());
             this.pstm.setString(13, p.getMedicamentoRecetado());
             this.pstm.setString(14, p.getInformacionAdicional());
-            this.pstm.setInt(15, 0);
+            this.pstm.setInt(15, p.getId_Paciente());
+            this.pstm.setInt(16, 0);
             
             fila = this.pstm.executeUpdate();
              this.cerrar();
@@ -86,7 +90,7 @@ public class ConsultaClinicaDB extends ManejadorDB{
         if (!(obj instanceof ConsultaClinica)) return 0;
 
     ConsultaClinica p = (ConsultaClinica) obj;
-    String sql = "UPDATE paciente SET correo = ?, telefonoContacto = ?, estado = ?" +
+    String sql = "UPDATE consultaClinica SET correo = ?, telefonoContacto = ?, estado = ?" +
                  "WHERE numeroConsulta = ? AND activar = 0";
 
     int filasAfectadas = 0;
@@ -96,6 +100,7 @@ public class ConsultaClinicaDB extends ManejadorDB{
         pstm.setString(1, p.getCorreo());
         pstm.setString(2, p.getTelefonoContacto());
         pstm.setString(3, p.getEstado());
+        pstm.setString(4, p.getNumeroConsulta());
 
         filasAfectadas = pstm.executeUpdate();
 
