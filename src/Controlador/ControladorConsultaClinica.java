@@ -20,7 +20,7 @@ import java.util.Date;
 
 /**
  *
- * @author carlo
+ * @author robles
  */
 public class ControladorConsultaClinica implements ActionListener {
 

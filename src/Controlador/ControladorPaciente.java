@@ -17,7 +17,7 @@ import java.util.Date;
 
 /**
  *
- * @author carlo
+ * @author robles
  */
 public class ControladorPaciente implements ActionListener {
     private Paciente paciente;
@@ -303,11 +303,11 @@ public class ControladorPaciente implements ActionListener {
         vista.txtDireccion.setEnabled(true);
         vista.cmbEstado.setEnabled(true);
         vista.rdbSiEnfermedad.setEnabled(true);
-        vista.txtEnfermedadCronica.setEnabled(true);
+        //vista.txtEnfermedadCronica.setEnabled(true);
         vista.rdbNoEnfermedad.setEnabled(true);
         vista.rdbSiAlergia.setEnabled(true);
         vista.rdbNoAlergia.setEnabled(true);
-        vista.txtAlergia.setEnabled(true);
+        //vista.txtAlergia.setEnabled(true);
         vista.cmbGrupoSanguineo.setEnabled(true);
         vista.txtPeso.setEnabled(true);
         vista.txtAltura.setEnabled(true);
@@ -361,6 +361,22 @@ public class ControladorPaciente implements ActionListener {
     }
     @Override
     public void actionPerformed(ActionEvent e) {
+        if(e.getSource() == vista.rdbSiAlergia){
+            vista.txtAlergia.setEnabled(true);
+        }
+        
+        if(e.getSource() == vista.rdbNoAlergia){
+            vista.txtAlergia.setEnabled(false);
+        }
+        
+        if(e.getSource() == vista.rdbSiEnfermedad){
+            vista.txtEnfermedadCronica.setEnabled(true);
+        }
+        
+        if(e.getSource() == vista.rdbNoEnfermedad){
+            vista.txtEnfermedadCronica.setEnabled(false);
+        }
+        
         if(e.getSource() == vista.btnNuevoPaciente){
             boolean bol = true;
             this.habilitar();

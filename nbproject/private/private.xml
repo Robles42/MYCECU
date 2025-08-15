@@ -3,24 +3,8 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-<<<<<<< Updated upstream
-            <file>file:/C:/Users/luisi/OneDrive/Desktop/mycecu/mycecu/src/Modelo/ManejadorDB.java</file>
-            <file>file:/C:/Users/luisi/OneDrive/Desktop/mycecu/mycecu/src/Vista/JDlgMenu.java</file>
-            <file>file:/C:/Users/luisi/OneDrive/Desktop/mycecu/mycecu/src/Controlador/ControladorConsultaClinica.java</file>
-            <file>file:/C:/Users/luisi/OneDrive/Desktop/mycecu/mycecu/src/Vista/JifConsultaClinica.java</file>
-            <file>file:/C:/Users/luisi/OneDrive/Desktop/mycecu/mycecu/src/Modelo/ConsultaClinica.java</file>
-            <file>file:/C:/Users/luisi/OneDrive/Desktop/mycecu/mycecu/src/Modelo/ConsultaClinicaDB.java</file>
-            <file>file:/C:/Users/luisi/OneDrive/Desktop/mycecu/mycecu/src/Vista/JifPaciente.java</file>
-            <file>file:/C:/Users/luisi/OneDrive/Desktop/mycecu/mycecu/src/Modelo/TestPacienteDB.java</file>
-            <file>file:/C:/Users/luisi/OneDrive/Desktop/mycecu/mycecu/src/Modelo/PacienteDB.java</file>
-            <file>file:/C:/Users/luisi/OneDrive/Desktop/mycecu/mycecu/src/Modelo/TestConsultaClinicaDB.java</file>
-            <file>file:/C:/Users/luisi/OneDrive/Desktop/mycecu/mycecu/src/Modelo/Paciente.java</file>
-=======
-            <file>file:/C:/Users/marko/Documents/NetBeansProjects/mycecu/src/Controlador/ControladorPaciente.java</file>
-            <file>file:/C:/Users/marko/Documents/NetBeansProjects/mycecu/src/Vista/JDlgMenu.java</file>
-            <file>file:/C:/Users/marko/Documents/NetBeansProjects/mycecu/src/Modelo/ConsultaClinica.java</file>
-            <file>file:/C:/Users/marko/Documents/NetBeansProjects/mycecu/src/Modelo/ConsultaClinicaDB.java</file>
->>>>>>> Stashed changes
+            <file>file:/C:/Users/jeste/OneDrive/Escritorio/Myusse/mycecu/src/Modelo/ManejadorDB.java</file>
+            <file>file:/C:/Users/jeste/OneDrive/Escritorio/Myusse/mycecu/src/Vista/JDlgMenu.java</file>
         </group>
     </open-files>
 </project-private>
