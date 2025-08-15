@@ -248,6 +248,7 @@ public class JifPaciente extends javax.swing.JInternalFrame {
 
         jdcFechaNacimiento.setBackground(new java.awt.Color(255, 255, 255));
         jdcFechaNacimiento.setForeground(new java.awt.Color(0, 0, 0));
+        jdcFechaNacimiento.setEnabled(false);
         pnlInformacionPersonal.add(jdcFechaNacimiento);
         jdcFechaNacimiento.setBounds(700, 120, 210, 22);
 
@@ -321,6 +322,7 @@ public class JifPaciente extends javax.swing.JInternalFrame {
 
         jdcFechaRegistro.setBackground(new java.awt.Color(255, 255, 255));
         jdcFechaRegistro.setForeground(new java.awt.Color(0, 0, 0));
+        jdcFechaRegistro.setEnabled(false);
         pnlInformacionPersonal.add(jdcFechaRegistro);
         jdcFechaRegistro.setBounds(700, 230, 210, 22);
 
@@ -346,7 +348,7 @@ public class JifPaciente extends javax.swing.JInternalFrame {
             }
         });
         pnlInformacionMedica.add(rdbSiEnfermedad);
-        rdbSiEnfermedad.setBounds(10, 70, 80, 21);
+        rdbSiEnfermedad.setBounds(10, 70, 40, 21);
 
         bgpEnfermedadCronica.add(rdbNoEnfermedad);
         rdbNoEnfermedad.setForeground(new java.awt.Color(0, 0, 0));
@@ -358,7 +360,7 @@ public class JifPaciente extends javax.swing.JInternalFrame {
             }
         });
         pnlInformacionMedica.add(rdbNoEnfermedad);
-        rdbNoEnfermedad.setBounds(60, 70, 80, 21);
+        rdbNoEnfermedad.setBounds(60, 70, 40, 21);
 
         txtEnfermedadCronica.setBackground(new java.awt.Color(255, 255, 255));
         txtEnfermedadCronica.setForeground(new java.awt.Color(0, 0, 0));
@@ -382,7 +384,7 @@ public class JifPaciente extends javax.swing.JInternalFrame {
             }
         });
         pnlInformacionMedica.add(rdbNoAlergia);
-        rdbNoAlergia.setBounds(60, 160, 80, 21);
+        rdbNoAlergia.setBounds(60, 160, 40, 21);
 
         bgpAlergia.add(rdbSiAlergia);
         rdbSiAlergia.setForeground(new java.awt.Color(0, 0, 0));
@@ -394,7 +396,7 @@ public class JifPaciente extends javax.swing.JInternalFrame {
             }
         });
         pnlInformacionMedica.add(rdbSiAlergia);
-        rdbSiAlergia.setBounds(10, 160, 80, 21);
+        rdbSiAlergia.setBounds(10, 160, 40, 21);
 
         jLabel15.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         jLabel15.setForeground(new java.awt.Color(0, 0, 0));

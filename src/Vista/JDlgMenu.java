@@ -7,7 +7,8 @@ import Modelo.ConsultaClinica;
 import Controlador.ControladorConsultaClinica;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
-
+import Modelo.Paciente;
+import Controlador.ControladorPaciente;
 /**
  *
  * @author carlo
@@ -24,7 +25,7 @@ public class JDlgMenu extends javax.swing.JDialog {
         ImageIcon img = new ImageIcon(getClass().getResource("/Assets/logo-mycecu.png"));
         setIconImage(img.getImage());
     }
-
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -117,7 +118,9 @@ public class JDlgMenu extends javax.swing.JDialog {
     private void JimPacienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JimPacienteActionPerformed
         // TODO add your handling code here:
         JifPaciente jifPac = new JifPaciente();
-        
+        Paciente pac = new Paciente();
+        ControladorPaciente controlador = new ControladorPaciente(pac, jifPac);
+
         // Redimensionar el JInternalFrame
         jifPac.resize(1008, 485);
         
