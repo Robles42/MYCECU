@@ -3,6 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package Vista;
+import Modelo.ConsultaClinica;
+import Controlador.ControladorConsultaClinica;
+import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -16,6 +20,9 @@ public class JDlgMenu extends javax.swing.JDialog {
     public JDlgMenu(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        
+        ImageIcon img = new ImageIcon(getClass().getResource("/Assets/logo-mycecu.png"));
+        setIconImage(img.getImage());
     }
 
     /**
@@ -27,21 +34,132 @@ public class JDlgMenu extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        pantalla = new javax.swing.JDesktopPane();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        JimPaciente = new javax.swing.JMenuItem();
+        jSeparator1 = new javax.swing.JPopupMenu.Separator();
+        JimConsultaClinica = new javax.swing.JMenuItem();
+        jSeparator2 = new javax.swing.JPopupMenu.Separator();
+        JimSalir = new javax.swing.JMenuItem();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("MyCECU");
+        setIconImage(null);
+        setResizable(false);
+
+        javax.swing.GroupLayout pantallaLayout = new javax.swing.GroupLayout(pantalla);
+        pantalla.setLayout(pantallaLayout);
+        pantallaLayout.setHorizontalGroup(
+            pantallaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 1000, Short.MAX_VALUE)
+        );
+        pantallaLayout.setVerticalGroup(
+            pantallaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 477, Short.MAX_VALUE)
+        );
+
+        jMenuBar1.setBackground(new java.awt.Color(255, 255, 255));
+        jMenuBar1.setForeground(new java.awt.Color(0, 0, 0));
+
+        jMenu1.setText("Opciones");
+
+        JimPaciente.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        JimPaciente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-paciente.png"))); // NOI18N
+        JimPaciente.setText("Registro y busqueda de paciente");
+        JimPaciente.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                JimPacienteActionPerformed(evt);
+            }
+        });
+        jMenu1.add(JimPaciente);
+        jMenu1.add(jSeparator1);
+
+        JimConsultaClinica.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_R, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        JimConsultaClinica.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-consulta-clinica.png"))); // NOI18N
+        JimConsultaClinica.setText("Emisión de consultas clínicas");
+        JimConsultaClinica.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                JimConsultaClinicaActionPerformed(evt);
+            }
+        });
+        jMenu1.add(JimConsultaClinica);
+        jMenu1.add(jSeparator2);
+
+        JimSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_S, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        JimSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-salir.png"))); // NOI18N
+        JimSalir.setText("Salir");
+        JimSalir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                JimSalirActionPerformed(evt);
+            }
+        });
+        jMenu1.add(JimSalir);
+
+        jMenuBar1.add(jMenu1);
+
+        setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(pantalla, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(pantalla, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void JimPacienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JimPacienteActionPerformed
+        // TODO add your handling code here:
+        JifPaciente jifPac = new JifPaciente();
+        
+        // Redimensionar el JInternalFrame
+        jifPac.resize(1008, 485);
+        
+        // Centrar contenedor
+        java.awt.Dimension pantallaSize = this.pantalla.getSize();
+        java.awt.Dimension FrameSize = jifPac.getSize();
+        jifPac.setLocation((pantallaSize.width - FrameSize.width)/2, 
+                (pantallaSize.height - FrameSize.height)/2);
+        
+        // Mostrar
+        this.pantalla.add(jifPac);
+        jifPac.show();
+    }//GEN-LAST:event_JimPacienteActionPerformed
+
+    private void JimSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JimSalirActionPerformed
+        // TODO add your handling code here:
+        if(JOptionPane.YES_OPTION ==
+                JOptionPane.showConfirmDialog(this, "¿Deseas salir del sistema?", "MyCECU", 
+                        JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE)){
+            System.exit(0);
+        }
+    }//GEN-LAST:event_JimSalirActionPerformed
+
+    private void JimConsultaClinicaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JimConsultaClinicaActionPerformed
+        // TODO add your handling code here:
+        ConsultaClinica consultaClinica = new ConsultaClinica();
+        JifConsultaClinica jifConClin = new JifConsultaClinica();
+        ControladorConsultaClinica controladorConsultaClinica = new ControladorConsultaClinica(consultaClinica, jifConClin);
+        
+        // Redimensionar el JInternalFrame
+        jifConClin.resize(1008, 485);
+        
+        // Centrar contenedor
+        java.awt.Dimension pantallaSize = this.pantalla.getSize();
+        java.awt.Dimension FrameSize = jifConClin.getSize();
+        jifConClin.setLocation((pantallaSize.width - FrameSize.width)/2,
+                (pantallaSize.height - FrameSize.height)/2);
+        
+        // Mostrar 
+        this.pantalla.add(jifConClin);
+        jifConClin.show();
+    }//GEN-LAST:event_JimConsultaClinicaActionPerformed
 
     /**
      * @param args the command line arguments
@@ -86,5 +204,13 @@ public class JDlgMenu extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenuItem JimConsultaClinica;
+    private javax.swing.JMenuItem JimPaciente;
+    private javax.swing.JMenuItem JimSalir;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JPopupMenu.Separator jSeparator1;
+    private javax.swing.JPopupMenu.Separator jSeparator2;
+    private javax.swing.JDesktopPane pantalla;
     // End of variables declaration//GEN-END:variables
 }
