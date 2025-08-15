@@ -302,7 +302,7 @@ public class ConsultaClinicaDB extends ManejadorDB{
                 for(int i = 1; i <= columnas; i++){
                     fila[i - 1] = reg.getObject(i);
                 }
-                modelo.addRow(fila); // agregar los registros
+                modelo.addRow(fila);
             }
             
         }catch(SQLException e){
@@ -313,4 +313,36 @@ public class ConsultaClinicaDB extends ManejadorDB{
         
     }
     
+    public DefaultTableModel mostrarPorPaciente(int idPaciente) {
+        DefaultTableModel modelo = new DefaultTableModel();
+        this.strConsulta = "SELECT * FROM consultaClinica WHERE activar = 0 AND id_paciente = ?";
+        this.abrir();
+        try {
+            this.pstm = this.conexion.prepareStatement(this.strConsulta);
+            this.pstm.setInt(1, idPaciente);
+            ResultSet reg = this.pstm.executeQuery();
+
+            ResultSetMetaData metaData = reg.getMetaData();
+            int columnas = metaData.getColumnCount();
+
+            // agregar columnas
+            for (int i = 1; i <= columnas; i++) {
+                modelo.addColumn(metaData.getColumnLabel(i));
+            }
+
+            // agregar filas
+            while (reg.next()) {
+                Object[] fila = new Object[columnas];
+                for (int i = 1; i <= columnas; i++) {
+                    fila[i - 1] = reg.getObject(i);
+                }
+                modelo.addRow(fila);
+            }
+            this.cerrar();
+        } catch (SQLException e) {
+            System.err.println("Surgio un error en mostrarPorPaciente: " + e.getMessage());
+        }
+        return modelo;
+    }
+
 }

@@ -86,7 +86,7 @@ public class PacienteDB extends ManejadorDB{
         if (!(obj instanceof Paciente)) return 0;
 
     Paciente p = (Paciente) obj;
-    String sql = "UPDATE paciente SET telefono = ?, correo = ?, direccion = ?, estado = ?, enfermedad = ?, alergia = ?, peso = ?, altura = ?" +
+    String sql = "UPDATE paciente SET telefono = ?, correo = ?, direccion = ?, estado = ?, enfermedad = ?, alergia = ?, peso = ?, altura = ?, telefonoEmergencia = ?, nombre = ?, apellidoPaterno = ?, apellidoMaterno = ?, genero = ?, estado = ?, grupoSanguineo = ?, fechaNac = ? " +
                  "WHERE curp = ? AND activar = 0";
 
     int filasAfectadas = 0;
@@ -101,7 +101,15 @@ public class PacienteDB extends ManejadorDB{
         pstm.setString(6, p.getAlergia());
         pstm.setFloat(7, p.getPeso());
         pstm.setFloat(8, p.getAltura());
-        pstm.setString(9, p.getCurp());
+        pstm.setString(9, p.getTelefonoEmergencia());
+        pstm.setString(10, p.getNombre());
+        pstm.setString(11, p.getApellidoPaterno());
+        pstm.setString(12, p.getApellidoMaterno());
+        pstm.setString(13, p.getGenero());
+        pstm.setString(14, p.getEstado());
+        pstm.setString(15, p.getGrupoSanguineo());
+        pstm.setString(16, p.getFechaNac());
+        pstm.setString(17, p.getCurp());
 
         filasAfectadas = pstm.executeUpdate();
 

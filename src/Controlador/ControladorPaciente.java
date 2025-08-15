@@ -4,6 +4,8 @@
  */
 package Controlador;
 import Modelo.Paciente;
+import Modelo.ConsultaClinicaDB;
+
 import Vista.JifPaciente;
 import Modelo.PacienteDB;
 import javax.swing.JFrame;
@@ -17,7 +19,7 @@ import java.util.Date;
 
 /**
  *
- * @author carlo
+ * @author robles
  */
 public class ControladorPaciente implements ActionListener {
     private Paciente paciente;
@@ -46,7 +48,7 @@ public class ControladorPaciente implements ActionListener {
         vista.rdbNoEnfermedad.addActionListener(this);
         vista.rdbSiAlergia.addActionListener(this);
         vista.rdbSiEnfermedad.addActionListener(this);
-        vista.tblConsultasMedicas.setModel(db.mostrarTabla());
+        vista.tblConsultasMedicas.setModel(new DefaultTableModel());
         vista.txtAlergia.addActionListener(this);
         vista.txtAltura.addActionListener(this);
         vista.txtApellidoMaterno.addActionListener(this);
@@ -125,7 +127,7 @@ public class ControladorPaciente implements ActionListener {
     case 29: estadoo = "Veracruz"; break;
     case 30: estadoo = "Yucatán"; break;
     case 31: estadoo = "Zacatecas"; break;
-    default: estadoo = ""; break; // Por si no coincide
+    default: estadoo = ""; break;
     }   
 
         paciente.setEstado(estadoo);
@@ -210,7 +212,7 @@ public class ControladorPaciente implements ActionListener {
     case "Veracruz": index = 29; break;
     case "Yucatán": index = 30; break;
     case "Zacatecas": index = 31; break;
-    default: index = -1; break; // Por si no coincide
+    default: index = -1; break;
 }
         vista.cmbEstado.setSelectedIndex(index);
         if(paciente.getAlergia()!=null){
@@ -239,7 +241,7 @@ public class ControladorPaciente implements ActionListener {
         try{
             SimpleDateFormat formato = new SimpleDateFormat("yyy-MM-dd");
             Date fecha = formato.parse(paciente.getFechaNac());
-            vista.jdcFechaNacimiento.setDate(fecha); // Asignar al JDateChooser
+            vista.jdcFechaNacimiento.setDate(fecha); 
         }catch(Exception e){
             JOptionPane.showMessageDialog(vista, 
                     "Surgio un error al convertir fecha",
@@ -249,15 +251,24 @@ public class ControladorPaciente implements ActionListener {
         try{
             SimpleDateFormat formato = new SimpleDateFormat("yyy-MM-dd");
             Date fecha = formato.parse(paciente.getFechaReg());
-            vista.jdcFechaRegistro.setDate(fecha); // Asignar al JDateChooser
+            vista.jdcFechaRegistro.setDate(fecha); 
         }catch(Exception e){
             JOptionPane.showMessageDialog(vista, 
                     "Surgio un error al convertir fecha",
                     "Paciente1 ",JOptionPane.ERROR_MESSAGE);
         }
-        vista.tblConsultasMedicas.setModel(db.mostrarTabla());
+        cargarConsultasPacientePorCurp(paciente.getCurp());
     }
     
+    private void cargarConsultasPacientePorCurp(String curp) {
+        ConsultaClinicaDB ccdb = new ConsultaClinicaDB();
+        int idPaciente = ccdb.obtenerIdPacientePorCurp(curp);
+        if (idPaciente != -1) {
+            vista.tblConsultasMedicas.setModel(ccdb.mostrarPorPaciente(idPaciente));
+        } else {
+            vista.tblConsultasMedicas.setModel(new DefaultTableModel());
+    }
+}
     
     private boolean cerrarVista(){
     boolean exito = true;
@@ -303,11 +314,11 @@ public class ControladorPaciente implements ActionListener {
         vista.txtDireccion.setEnabled(true);
         vista.cmbEstado.setEnabled(true);
         vista.rdbSiEnfermedad.setEnabled(true);
-        vista.txtEnfermedadCronica.setEnabled(true);
+        //vista.txtEnfermedadCronica.setEnabled(true);
         vista.rdbNoEnfermedad.setEnabled(true);
         vista.rdbSiAlergia.setEnabled(true);
         vista.rdbNoAlergia.setEnabled(true);
-        vista.txtAlergia.setEnabled(true);
+        //vista.txtAlergia.setEnabled(true);
         vista.cmbGrupoSanguineo.setEnabled(true);
         vista.txtPeso.setEnabled(true);
         vista.txtAltura.setEnabled(true);
@@ -361,6 +372,22 @@ public class ControladorPaciente implements ActionListener {
     }
     @Override
     public void actionPerformed(ActionEvent e) {
+        if(e.getSource() == vista.rdbSiAlergia){
+            vista.txtAlergia.setEnabled(true);
+        }
+        
+        if(e.getSource() == vista.rdbNoAlergia){
+            vista.txtAlergia.setEnabled(false);
+        }
+        
+        if(e.getSource() == vista.rdbSiEnfermedad){
+            vista.txtEnfermedadCronica.setEnabled(true);
+        }
+        
+        if(e.getSource() == vista.rdbNoEnfermedad){
+            vista.txtEnfermedadCronica.setEnabled(false);
+        }
+        
         if(e.getSource() == vista.btnNuevoPaciente){
             boolean bol = true;
             this.habilitar();
@@ -402,7 +429,7 @@ public class ControladorPaciente implements ActionListener {
                         JOptionPane.showMessageDialog(vista, "Se registro la cotizacion con folio "
                         + paciente.getCurp()+
                                 "Con exito", "Paciente",JOptionPane.INFORMATION_MESSAGE);
-                        vista.tblConsultasMedicas.setModel(db.mostrarTabla());
+                        vista.tblConsultasMedicas.setModel(new DefaultTableModel());
                     } else JOptionPane.showMessageDialog(vista, "No fue posible guardarse el registro ",
                             "Paciente", JOptionPane.ERROR_MESSAGE);
                     
@@ -418,7 +445,7 @@ public class ControladorPaciente implements ActionListener {
                             JOptionPane.showMessageDialog(vista, "Se actualizo el paciente con CURP " +
                                     paciente.getCurp()+ paciente.getNombre()+ 
                                     "Con exito", "Paciente",JOptionPane.INFORMATION_MESSAGE);
-                            vista.tblConsultasMedicas.setModel(db.mostrarTabla());
+                            cargarConsultasPacientePorCurp(paciente.getCurp());
                         } else JOptionPane.showMessageDialog(vista, "No fue posible actualizar los datos ",
                             "Paciente", JOptionPane.ERROR_MESSAGE);
                     }
@@ -457,7 +484,7 @@ public class ControladorPaciente implements ActionListener {
             + paciente.getCurp(), "Paciente",JOptionPane.YES_NO_OPTION,
             JOptionPane.QUESTION_MESSAGE) == JOptionPane.YES_OPTION){
                 db.desActivar(paciente);
-                vista.tblConsultasMedicas.setModel(db.mostrarTabla());
+                vista.tblConsultasMedicas.setModel(new DefaultTableModel());
                 this.limpiar();
             }
         }
