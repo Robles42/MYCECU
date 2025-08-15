@@ -899,7 +899,7 @@
                         <StringItem index="4" value="AB+"/>
                         <StringItem index="5" value="AB-"/>
                         <StringItem index="6" value="O+"/>
-                        <StringItem index="7" value="O"/>
+                        <StringItem index="7" value="O-"/>
                       </StringArray>
                     </Property>
                     <Property name="enabled" type="boolean" value="false"/>

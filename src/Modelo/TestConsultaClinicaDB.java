@@ -16,25 +16,26 @@ public class TestConsultaClinicaDB {
     public static void main(String[] args) {
         ConsultaClinicaDB db = new ConsultaClinicaDB();
         ConsultaClinica cc = new ConsultaClinica();
-        
-        //db.crearTabla();
+        db.crearTabla();
         cc.setNumeroConsulta("10");
-       // cc.setNombre("Tilin");
-        //cc.setApellidoPaterno("Sech");
-        //cc.setApellidoMaterno("oxxo");
-        //cc.setEspecialidadMedica("Otorrinolaringologo");
-        //cc.setCedulaProfesional("12309854");
-        //cc.setCorreo("prueba@isste.com");
-        //cc.setTelefonoContacto("1234566543");
-        //cc.setEstado("Sinaloa");
-        //cc.setFechaConsulta("2025-08-13");
-        //cc.setHoraConsulta("22:12:37");
-        //cc.setDiagnosticoClinico("virus corona");
-        //cc.setMedicamentoRecetado("mora tapinella");
-        //cc.setInformacionAdicional("duerme");
-        //cc.setId_Paciente(1);
-        db.activar(cc);
-       // db.actualizar(cc);
+        cc.setNombre("Tilin");
+        cc.setApellidoPaterno("Sech");
+        cc.setApellidoMaterno("oxxo");
+        cc.setEspecialidadMedica("Otorrinolaringologo");
+        cc.setCedulaProfesional("12309854");
+        cc.setCorreo("prueba@isste.com");
+        cc.setTelefonoContacto("1234566543");
+        cc.setCurp("CARM060922HNEBDRA9");
+        cc.setEstado("Sinaloa");
+        cc.setFechaConsulta("2025-08-13");
+        cc.setHoraConsulta("22:12:37");
+        cc.setDiagnosticoClinico("virus corona");
+        cc.setMedicamentoRecetado("mora tapinella");
+        cc.setInformacionAdicional("duerme");
+        cc.setId_Paciente(1);
+
+        db.registrar(cc);
+        //db.actualizar(cc);
     }
     
 }

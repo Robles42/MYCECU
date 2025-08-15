@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package Vista;
+import Modelo.ConsultaClinica;
+import Controlador.ControladorConsultaClinica;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
@@ -141,7 +143,9 @@ public class JDlgMenu extends javax.swing.JDialog {
 
     private void JimConsultaClinicaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JimConsultaClinicaActionPerformed
         // TODO add your handling code here:
+        ConsultaClinica consultaClinica = new ConsultaClinica();
         JifConsultaClinica jifConClin = new JifConsultaClinica();
+        ControladorConsultaClinica controladorConsultaClinica = new ControladorConsultaClinica(consultaClinica, jifConClin);
         
         // Redimensionar el JInternalFrame
         jifConClin.resize(1008, 485);

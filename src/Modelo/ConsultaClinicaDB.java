@@ -18,12 +18,32 @@ public class ConsultaClinicaDB extends ManejadorDB{
         
     }
     
+    public int obtenerIdPacientePorCurp(String curp) {
+        int idPaciente = -1;
+        this.strConsulta = "SELECT idPaciente FROM paciente WHERE curp = ?";
+
+        this.abrir();
+        try {
+            this.pstm = this.conexion.prepareStatement(this.strConsulta);
+            this.pstm.setString(1, curp);
+            ResultSet rs = this.pstm.executeQuery();
+            if (rs.next()) {
+                idPaciente = rs.getInt("idPaciente");
+            }
+            this.cerrar();
+        } catch (SQLException e) {
+            System.err.println("Surgió un error al obtener el idPaciente por CURP: " + e.getMessage());
+        }
+
+        return idPaciente;
+    }
+    
     @Override
     public int crearTabla() {
         this.strConsulta = "create table if not exists consultaClinica ("+
                 "id int auto_increment primary key, numeroConsulta varchar(20), nombre varchar(100), " +
                 "apellidoMaterno varchar(50), apellidoPaterno varchar(50), especialidadMedica varchar(100), " +
-                "cedulaProfesional varchar(50), correo varchar(40), telefonoContacto varchar(20), " +
+                "cedulaProfesional varchar(50), correo varchar(40), telefonoContacto varchar(20), curp varchar(18), " +
                 "estado varchar(40), fechaConsulta DATE, horaConsulta TIME, diagnosticoClinico varchar(1000), " +
                 "medicamentoRecetado varchar(1000), informacionAdicional varchar(1000) null, activar int default 0, " +
                 "id_paciente int, foreign key (id_paciente) references paciente(idPaciente) on delete cascade "+
@@ -51,9 +71,9 @@ public class ConsultaClinicaDB extends ManejadorDB{
         ConsultaClinica p = (ConsultaClinica) obj;
         this.strConsulta = "INSERT INTO consultaClinica (" +
     "numeroConsulta, nombre, apellidoMaterno, apellidoPaterno, especialidadMedica, " +
-    "cedulaProfesional, correo, telefonoContacto, estado, fechaConsulta, horaConsulta, " +
+    "cedulaProfesional, correo, telefonoContacto, curp, estado, fechaConsulta, horaConsulta, " +
     "diagnosticoClinico, medicamentoRecetado, informacionAdicional, id_paciente, activar" +
-") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         
         this.abrir();
         try{
@@ -66,14 +86,15 @@ public class ConsultaClinicaDB extends ManejadorDB{
             this.pstm.setString(6, p.getCedulaProfesional());
             this.pstm.setString(7, p.getCorreo());
             this.pstm.setString(8, p.getTelefonoContacto());
-            this.pstm.setString(9, p.getEstado());
-            this.pstm.setString(10, p.getFechaConsulta());
-            this.pstm.setString(11, p.getHoraConsulta());
-            this.pstm.setString(12, p.getDiagnosticoClinico());
-            this.pstm.setString(13, p.getMedicamentoRecetado());
-            this.pstm.setString(14, p.getInformacionAdicional());
-            this.pstm.setInt(15, p.getId_Paciente());
-            this.pstm.setInt(16, 0);
+            this.pstm.setString(9, p.getCurp());
+            this.pstm.setString(10, p.getEstado());
+            this.pstm.setString(11, p.getFechaConsulta());
+            this.pstm.setString(12, p.getHoraConsulta());
+            this.pstm.setString(13, p.getDiagnosticoClinico());
+            this.pstm.setString(14, p.getMedicamentoRecetado());
+            this.pstm.setString(15, p.getInformacionAdicional());
+            this.pstm.setInt(16, p.getId_Paciente());
+            this.pstm.setInt(17, 0);
             
             fila = this.pstm.executeUpdate();
              this.cerrar();
@@ -90,18 +111,34 @@ public class ConsultaClinicaDB extends ManejadorDB{
         if (!(obj instanceof ConsultaClinica)) return 0;
 
     ConsultaClinica p = (ConsultaClinica) obj;
-    String sql = "UPDATE consultaClinica SET correo = ?, telefonoContacto = ?, estado = ?" +
+    String sql = "UPDATE consultaClinica SET "
+            + "nombre = ?, apellidoPaterno = ?, apellidoMaterno = ?, "
+            + "especialidadMedica = ?, cedulaProfesional = ?, correo = ?, "
+            + "telefonoContacto = ?, curp = ?, estado = ?, fechaConsulta = ?, "
+            + "horaConsulta = ?, diagnosticoClinico = ?, medicamentoRecetado = ?, "
+            + "informacionAdicional = ?" +
                  "WHERE numeroConsulta = ? AND activar = 0";
 
     int filasAfectadas = 0;
 
     this.abrir();
     try (PreparedStatement pstm = this.conexion.prepareStatement(sql)) {
-        pstm.setString(1, p.getCorreo());
-        pstm.setString(2, p.getTelefonoContacto());
-        pstm.setString(3, p.getEstado());
-        pstm.setString(4, p.getNumeroConsulta());
-
+        pstm.setString(1, p.getNombre());
+        pstm.setString(2, p.getApellidoPaterno());
+        pstm.setString(3, p.getApellidoMaterno());
+        pstm.setString(4, p.getEspecialidadMedica());
+        pstm.setString(5, p.getCedulaProfesional());
+        pstm.setString(6, p.getCorreo()); 
+        pstm.setString(7, p.getTelefonoContacto());
+        pstm.setString(8, p.getCurp());
+        pstm.setString(9, p.getEstado());
+        pstm.setString(10, p.getFechaConsulta());
+        pstm.setString(11, p.getHoraConsulta());
+        pstm.setString(12, p.getDiagnosticoClinico());
+        pstm.setString(13, p.getMedicamentoRecetado());
+        pstm.setString(14, p.getInformacionAdicional());
+        pstm.setString(15, p.getNumeroConsulta());
+        
         filasAfectadas = pstm.executeUpdate();
 
         if (filasAfectadas == 0) {
@@ -161,45 +198,48 @@ public class ConsultaClinicaDB extends ManejadorDB{
             return fila;
     }
 
-    @Override
+   @Override
     public Object consultar(Object obj) {
-        if(!(obj instanceof ConsultaClinica)) return 0;
-        
-        Paciente c = (Paciente) obj;
-        ConsultaClinica p = (ConsultaClinica) obj;
+        if (!(obj instanceof ConsultaClinica)) return 0;
+
+        ConsultaClinica c = (ConsultaClinica) obj;
+        Paciente p = new Paciente();
+
         this.strConsulta = "SELECT cc.*, p.curp " +
-        "FROM consultaClinica cc " +
-        "JOIN paciente p ON cc.id_paciente = p.id " +
-        "WHERE cc.activar = 0 AND cc.numeroConsulta = ?";
+            "FROM consultaClinica cc " +
+            "JOIN paciente p ON cc.id_paciente = p.idPaciente " +
+            "WHERE cc.activar = 0 AND cc.numeroConsulta = ?";
+
         this.abrir();
-        try{
+        try {
             this.pstm = this.conexion.prepareStatement(this.strConsulta);
-            this.pstm.setString(1, p.getNumeroConsulta());
+            this.pstm.setString(1, c.getNumeroConsulta());
             registros = this.pstm.executeQuery();
-            if(registros.next()){
-                
-                p.setNombre(registros.getString("nombre"));
-                p.setApellidoPaterno(registros.getString("apellidoPaterno"));
-                p.setApellidoMaterno(registros.getString("apellidoMaterno"));
-                p.setEspecialidadMedica(registros.getString("especialidadMedica"));
-                p.setCedulaProfesional(registros.getString("cedulaProfesional"));
-                p.setCorreo(registros.getString("correo"));
-                p.setTelefonoContacto(registros.getString("telefonoContacto"));           
+            if (registros.next()) {
+                c.setNombre(registros.getString("nombre"));
+                c.setApellidoPaterno(registros.getString("apellidoPaterno"));
+                c.setApellidoMaterno(registros.getString("apellidoMaterno"));
+                c.setEspecialidadMedica(registros.getString("especialidadMedica"));
+                c.setCedulaProfesional(registros.getString("cedulaProfesional"));
+                c.setCorreo(registros.getString("correo"));
+                c.setTelefonoContacto(registros.getString("telefonoContacto"));
                 c.setCurp(registros.getString("curp"));
-                p.setEstado(registros.getString("estado"));
-                p.setFechaConsulta(registros.getString("fechaConsulta"));
-                p.setHoraConsulta(registros.getString("horaConsulta"));
-                p.setDiagnosticoClinico(registros.getString("diagnosticoClinico"));
-                p.setMedicamentoRecetado(registros.getString("medicamentoRecetado"));
-                p.setInformacionAdicional(registros.getString("informacionAdicional"));
-                
-            } else p = null;
+                c.setEstado(registros.getString("estado"));
+                c.setFechaConsulta(registros.getString("fechaConsulta"));
+                c.setHoraConsulta(registros.getString("horaConsulta"));
+                c.setDiagnosticoClinico(registros.getString("diagnosticoClinico"));
+                c.setMedicamentoRecetado(registros.getString("medicamentoRecetado"));
+                c.setInformacionAdicional(registros.getString("informacionAdicional"));
+
+                p.setCurp(registros.getString("curp"));
+            } else {
+                c = null;
+            }
             this.cerrar();
-        } catch(SQLException e){
-            
-            System.err.println("Surgio un error al consultar el registro " + e.getMessage());
+        } catch (SQLException e) {
+            System.err.println("Surgió un error al consultar el registro " + e.getMessage());
         }
-        return p;
+        return c;
     }
 
     @Override

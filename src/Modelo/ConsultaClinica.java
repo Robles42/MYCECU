@@ -17,6 +17,7 @@ public class ConsultaClinica {
     private String cedulaProfesional;
     private String correo;
     private String telefonoContacto;
+    private String curp;
     private String estado;
     private String fechaConsulta;
     private String horaConsulta;
@@ -25,7 +26,7 @@ public class ConsultaClinica {
     private String informacionAdicional;
     private int id_Paciente;
     
-    public ConsultaClinica(String numeroConsulta,String nombre, String apellidoMaterno, String apellidoPaterno, String especialidadMedica, String cedulaProfesional, String correo, String telefonoContacto, String estado, String fechaConsulta, String horaConsulta, String diagnosticoClinico, String medicamentoRecetado, String informacionAdicional, int id_Paciente) {
+    public ConsultaClinica(String numeroConsulta,String nombre, String apellidoMaterno, String apellidoPaterno, String especialidadMedica, String cedulaProfesional, String correo, String telefonoContacto, String curp, String estado, String fechaConsulta, String horaConsulta, String diagnosticoClinico, String medicamentoRecetado, String informacionAdicional, int id_Paciente) {
         this.numeroConsulta = numeroConsulta;
         this.nombre = nombre;
         this.apellidoMaterno = apellidoMaterno;
@@ -34,6 +35,7 @@ public class ConsultaClinica {
         this.cedulaProfesional = cedulaProfesional;
         this.correo = correo;
         this.telefonoContacto = telefonoContacto;
+        this.curp = curp;
         this.estado = estado;
         this.fechaConsulta = fechaConsulta;
         this.horaConsulta = horaConsulta;
@@ -52,6 +54,7 @@ public class ConsultaClinica {
         this.cedulaProfesional = "";
         this.correo = "";
         this.telefonoContacto = "";
+        this.curp = "";
         this.estado = "";
         this.fechaConsulta = "";
         this.horaConsulta = "";
@@ -124,6 +127,14 @@ public class ConsultaClinica {
 
     public void setTelefonoContacto(String telefonoContacto) {
         this.telefonoContacto = telefonoContacto;
+    }
+
+    public String getCurp() {
+        return curp;
+    }
+
+    public void setCurp(String curp) {
+        this.curp = curp;
     }
 
     public String getEstado() {

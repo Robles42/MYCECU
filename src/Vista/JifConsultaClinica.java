@@ -57,7 +57,6 @@ public class JifConsultaClinica extends javax.swing.JInternalFrame {
         cmbEstado = new javax.swing.JComboBox<>();
         jLabel16 = new javax.swing.JLabel();
         jLabel17 = new javax.swing.JLabel();
-        jdcFechaConsulta = new com.toedter.calendar.JDateChooser();
         spnHoraConsulta = new javax.swing.JSpinner();
         txtDiagnosticoClinico = new javax.swing.JTextField();
         jLabel18 = new javax.swing.JLabel();
@@ -65,6 +64,7 @@ public class JifConsultaClinica extends javax.swing.JInternalFrame {
         jLabel19 = new javax.swing.JLabel();
         txtInformacionAdicional = new javax.swing.JTextField();
         jLabel20 = new javax.swing.JLabel();
+        jdcFechaConsulta = new com.toedter.calendar.JDateChooser();
         btnEliminarConsulta = new javax.swing.JButton();
         btnGuardarConsulta = new javax.swing.JButton();
 
@@ -103,7 +103,6 @@ public class JifConsultaClinica extends javax.swing.JInternalFrame {
         btnCancelarProceso.setForeground(new java.awt.Color(255, 255, 255));
         btnCancelarProceso.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-cancelar.png"))); // NOI18N
         btnCancelarProceso.setText(" Cancelar proceso");
-        btnCancelarProceso.setEnabled(false);
         btnCancelarProceso.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnCancelarProcesoActionPerformed(evt);
@@ -117,7 +116,6 @@ public class JifConsultaClinica extends javax.swing.JInternalFrame {
         btnLimpiarDatos.setForeground(new java.awt.Color(255, 255, 255));
         btnLimpiarDatos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/icono-limpiar.png"))); // NOI18N
         btnLimpiarDatos.setText("Limpiar datos");
-        btnLimpiarDatos.setEnabled(false);
         btnLimpiarDatos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLimpiarDatosActionPerformed(evt);
@@ -302,10 +300,6 @@ public class JifConsultaClinica extends javax.swing.JInternalFrame {
         pnlConsulta.add(jLabel17);
         jLabel17.setBounds(10, 300, 140, 17);
 
-        jdcFechaConsulta.setEnabled(false);
-        pnlConsulta.add(jdcFechaConsulta);
-        jdcFechaConsulta.setBounds(10, 320, 210, 22);
-
         spnHoraConsulta.setModel(new javax.swing.SpinnerDateModel(new java.util.Date(), null, null, java.util.Calendar.MINUTE));
         spnHoraConsulta.setEditor(new javax.swing.JSpinner.DateEditor(spnHoraConsulta, "HH:mm"));
         spnHoraConsulta.setEnabled(false);
@@ -350,6 +344,12 @@ public class JifConsultaClinica extends javax.swing.JInternalFrame {
         jLabel20.setText("Información adicional (opcional):");
         pnlConsulta.add(jLabel20);
         jLabel20.setBounds(10, 560, 270, 17);
+
+        jdcFechaConsulta.setBackground(new java.awt.Color(255, 255, 255));
+        jdcFechaConsulta.setForeground(new java.awt.Color(0, 0, 0));
+        jdcFechaConsulta.setEnabled(false);
+        pnlConsulta.add(jdcFechaConsulta);
+        jdcFechaConsulta.setBounds(10, 320, 210, 22);
 
         jPanel1.add(pnlConsulta);
         pnlConsulta.setBounds(30, 140, 920, 660);

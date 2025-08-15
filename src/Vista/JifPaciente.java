@@ -411,7 +411,7 @@ public class JifPaciente extends javax.swing.JInternalFrame {
 
         cmbGrupoSanguineo.setBackground(new java.awt.Color(255, 255, 255));
         cmbGrupoSanguineo.setForeground(new java.awt.Color(0, 0, 0));
-        cmbGrupoSanguineo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O" }));
+        cmbGrupoSanguineo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-" }));
         cmbGrupoSanguineo.setEnabled(false);
         pnlInformacionMedica.add(cmbGrupoSanguineo);
         cmbGrupoSanguineo.setBounds(10, 250, 200, 22);
