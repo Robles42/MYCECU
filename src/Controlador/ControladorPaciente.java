@@ -283,24 +283,39 @@ public class ControladorPaciente implements ActionListener {
     }
     
     
-    private boolean validad(){
-        boolean exito = true;
-        if(vista.txtNombre.getText().equals("")
-                || vista.txtCURP.getText().equals("")
-                || vista.txtApellidoPaterno.getText().equals("")
-                || vista.txtApellidoMaterno.getText().equals("")
-                || vista.txtTelefono.getText().equals("")
-                || vista.txtCorreoElectronico.getText().equals("")
-                || vista.txtDireccion.getText().equals("")
-                //|| vista.txtEnfermedadCronica.getText().equals("")
-               // || vista.txtAlergia.getText().equals("")
-                || vista.txtAltura.getText().equals("")
-                || vista.txtPeso.getText().equals("")){           
-                //|| vista.txtTelefonoEmergencia.getText().equals("")){
-            return !exito;
-        }
-        return exito;
+   private boolean validad(){
+    boolean exito = true;
+    
+    // Validación de campos obligatorios
+    if(vista.txtNombre.getText().equals("")
+            || vista.txtCURP.getText().equals("")
+            || vista.txtApellidoPaterno.getText().equals("")
+            || vista.txtApellidoMaterno.getText().equals("")
+            || vista.txtTelefono.getText().equals("")
+            || vista.txtCorreoElectronico.getText().equals("")
+            || vista.txtDireccion.getText().equals("")
+            || vista.txtAltura.getText().equals("")
+            || vista.txtPeso.getText().equals("")){           
+        JOptionPane.showMessageDialog(vista, "Todos los campos obligatorios deben ser llenados", "Error", JOptionPane.ERROR_MESSAGE);
+        return false;
     }
+    
+    // Validación de formato de correo electrónico
+    String email = vista.txtCorreoElectronico.getText();
+    if(!validarFormatoCorreo(email)){
+        JOptionPane.showMessageDialog(vista, "Formato de correo electrónico inválido", "Error", JOptionPane.ERROR_MESSAGE);
+        vista.txtCorreoElectronico.requestFocus();
+        return false;
+    }
+    
+    return true;
+}
+
+// Método para validar formato de correo
+private boolean validarFormatoCorreo(String email) {
+    String regex = "^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$";
+    return email.matches(regex);
+}
     
     private void habilitar(){
         vista.txtNombre.setEnabled(true);
