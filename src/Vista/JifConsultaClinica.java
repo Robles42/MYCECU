@@ -70,10 +70,20 @@ public class JifConsultaClinica extends javax.swing.JInternalFrame {
 
         setIconifiable(true);
         setMaximizable(true);
+        setResizable(true);
         setPreferredSize(new java.awt.Dimension(988, 500));
-        getContentPane().setLayout(null);
+        addComponentListener(new java.awt.event.ComponentAdapter() {
+            public void componentResized(java.awt.event.ComponentEvent evt) {
+                formComponentResized(evt);
+            }
+        });
 
         jScrollPane1.setPreferredSize(new java.awt.Dimension(1000, 460));
+        jScrollPane1.addMouseWheelListener(new java.awt.event.MouseWheelListener() {
+            public void mouseWheelMoved(java.awt.event.MouseWheelEvent evt) {
+                jScrollPane1MouseWheelMoved(evt);
+            }
+        });
 
         jPanel1.setBackground(new java.awt.Color(242, 244, 247));
         jPanel1.setPreferredSize(new java.awt.Dimension(975, 895));
@@ -379,8 +389,7 @@ public class JifConsultaClinica extends javax.swing.JInternalFrame {
 
         jScrollPane1.setViewportView(jPanel1);
 
-        getContentPane().add(jScrollPane1);
-        jScrollPane1.setBounds(0, 0, 1000, 460);
+        getContentPane().add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -412,6 +421,15 @@ public class JifConsultaClinica extends javax.swing.JInternalFrame {
     private void btnCancelarProcesoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarProcesoActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnCancelarProcesoActionPerformed
+
+    private void formComponentResized(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_formComponentResized
+        // TODO add your handling code here:
+    }//GEN-LAST:event_formComponentResized
+
+    private void jScrollPane1MouseWheelMoved(java.awt.event.MouseWheelEvent evt) {//GEN-FIRST:event_jScrollPane1MouseWheelMoved
+        // TODO add your handling code here:
+        jScrollPane1.getVerticalScrollBar().setUnitIncrement(8);
+    }//GEN-LAST:event_jScrollPane1MouseWheelMoved
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
