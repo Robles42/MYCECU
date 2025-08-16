@@ -90,10 +90,15 @@ public class JifPaciente extends javax.swing.JInternalFrame {
         setBackground(new java.awt.Color(242, 244, 247));
         setIconifiable(true);
         setMaximizable(true);
+        setResizable(true);
         setPreferredSize(new java.awt.Dimension(1000, 500));
-        getContentPane().setLayout(null);
 
         jScrollPane1.setPreferredSize(new java.awt.Dimension(1000, 460));
+        jScrollPane1.addMouseWheelListener(new java.awt.event.MouseWheelListener() {
+            public void mouseWheelMoved(java.awt.event.MouseWheelEvent evt) {
+                jScrollPane1MouseWheelMoved(evt);
+            }
+        });
 
         jPanel1.setBackground(new java.awt.Color(242, 244, 247));
         jPanel1.setEnabled(false);
@@ -541,8 +546,7 @@ public class JifPaciente extends javax.swing.JInternalFrame {
 
         jScrollPane1.setViewportView(jPanel1);
 
-        getContentPane().add(jScrollPane1);
-        jScrollPane1.setBounds(0, 0, 1000, 460);
+        getContentPane().add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -602,6 +606,11 @@ public class JifPaciente extends javax.swing.JInternalFrame {
     private void btnBuscarPacienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarPacienteActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnBuscarPacienteActionPerformed
+
+    private void jScrollPane1MouseWheelMoved(java.awt.event.MouseWheelEvent evt) {//GEN-FIRST:event_jScrollPane1MouseWheelMoved
+        // TODO add your handling code here:
+        jScrollPane1.getVerticalScrollBar().setUnitIncrement(8);
+    }//GEN-LAST:event_jScrollPane1MouseWheelMoved
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
