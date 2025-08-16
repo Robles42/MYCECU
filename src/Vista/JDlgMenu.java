@@ -5,6 +5,8 @@
 package Vista;
 import Modelo.ConsultaClinica;
 import Controlador.ControladorConsultaClinica;
+import Modelo.HistorialDB;
+import Controlador.ControladorHistorial;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import Modelo.Paciente;
@@ -167,7 +169,10 @@ public class JDlgMenu extends javax.swing.JDialog {
 
     private void JimHistorialRegistrosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JimHistorialRegistrosActionPerformed
         // TODO add your handling code here:
+        Paciente paciente = new Paciente();
+        ConsultaClinica consultaClinica = new ConsultaClinica();
         JifHistorialRegistros jifHisReg = new JifHistorialRegistros();
+        ControladorHistorial contH = new ControladorHistorial(paciente, consultaClinica, jifHisReg);
         
         // Redimensionar el JInternalFrame
         jifHisReg.resize(1008, 700);
