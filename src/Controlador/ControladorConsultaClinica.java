@@ -32,6 +32,7 @@ public class ControladorConsultaClinica implements ActionListener {
         this.consultaClinica = consultaClinica;
         this.vista = vista;
         
+        vista.txtNumeroConsulta.addActionListener(this);
         vista.btnEliminarConsulta.addActionListener(this);
         vista.btnBuscarConsulta.addActionListener(this);
         vista.btnCancelarProceso.addActionListener(this);
@@ -312,6 +313,22 @@ public class ControladorConsultaClinica implements ActionListener {
     
     @Override
     public void actionPerformed(ActionEvent e) {
+        if(e.getSource() == vista.txtNumeroConsulta){
+            consultaClinica = new ConsultaClinica();
+                consultaClinica.setNumeroConsulta(vista.txtNumeroConsulta.getText());
+                consultaClinica = (ConsultaClinica) db.consultar(consultaClinica);
+                
+                if(consultaClinica != null){
+                    this.mostrarDatos();
+                    vista.btnGuardarConsulta.setEnabled(true);
+                    vista.btnEliminarConsulta.setEnabled(true);
+                }
+                else {
+                    JOptionPane.showMessageDialog(vista, "No se encontró el número de consulta: " +
+                            vista.txtNumeroConsulta.getText(), "Consulta Clínica", JOptionPane.ERROR_MESSAGE);
+                }
+
+        }
         if(e.getSource() == vista.btnLimpiarDatos){
             this.limpiar();
         }

@@ -15,8 +15,9 @@ public class JifPaciente extends javax.swing.JInternalFrame {
      */
     public JifPaciente() {
         initComponents();
-    }
+     javax.swing.KeyStroke enter = javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_ENTER, 0);
 
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

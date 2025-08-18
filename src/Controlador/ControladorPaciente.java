@@ -216,10 +216,16 @@ public class ControladorPaciente implements ActionListener {
 }
         vista.cmbEstado.setSelectedIndex(index);
         if(paciente.getAlergia()!=null){
+            vista.rdbSiAlergia.setSelected(true);
             vista.txtAlergia.setText(paciente.getAlergia());
+        }else{
+            vista.rdbNoAlergia.setSelected(true);
         }
         if(paciente.getEnfermedad()!=null){
+            vista.rdbSiEnfermedad.setSelected(true);
             vista.txtEnfermedadCronica.setText(paciente.getEnfermedad());
+        }else{
+            vista.rdbNoEnfermedad.setSelected(true);
         }
         
         int indeex = -1;
@@ -387,6 +393,21 @@ private boolean validarFormatoCorreo(String email) {
     }
     @Override
     public void actionPerformed(ActionEvent e) {
+        if(e.getSource() == vista.txtCURP){
+            paciente = new Paciente();
+                paciente.setCurp(vista.txtCURP.getText());
+                paciente = (Paciente) db.consultar(paciente);
+                
+                if(paciente!=null){
+                    this.mostrarDatos();
+                    vista.btnBuscarPaciente.setEnabled(true);
+                    vista.btnEliminarPaciente.setEnabled(true);
+                }
+                
+                else JOptionPane.showMessageDialog(vista,
+                        "No se encontro el paciente con la CURP: ",
+                        "Paciente", JOptionPane.INFORMATION_MESSAGE);
+        }
         if(e.getSource() == vista.rdbSiAlergia){
             vista.txtAlergia.setEnabled(true);
         }

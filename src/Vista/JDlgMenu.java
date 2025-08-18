@@ -26,7 +26,7 @@ public class JDlgMenu extends javax.swing.JDialog {
         
         ImageIcon img = new ImageIcon(getClass().getResource("/Assets/logo-mycecu.png"));
         setIconImage(img.getImage());
-    }
+    }           
     
     /**
      * This method is called from within the constructor to initialize the form.
